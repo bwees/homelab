@@ -23,3 +23,5 @@
 6. Set `homelab.disk.device` to the install disk, checked with `lsblk` on the target machine.
 
 7. `mise run nixos:anywhere <hostname> <machine-ip>`
+
+A hail-mary node also needs the cluster token: [join-hail-mary-node.md](../../../docs/runbooks/join-hail-mary-node.md). Module and disk options: [docs/nodes/nixos.md](../../../docs/nodes/nixos.md).
