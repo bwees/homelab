@@ -62,6 +62,7 @@ The external services that live outside of Kubernetes are managed with OpenTofu 
 - **Cloudflare** - Zero Trust tunnels and the public DNS records that point at them.
 - **Tailscale** - ACLs, DNS preferences, nameservers, and split DNS configuration.
 - **Infisical** - the project, a read-only identity per cluster, and the secret folders. Generated secrets (such as API tokens) are written straight into it.
+- **GitHub** - the Flux webhooks and a read-only deploy key per cluster. `mise run bootstrap` seeds both the Infisical identity and the deploy key into a new cluster.
 
 State is stored in a Cloudflare R2 bucket, and all provider credentials are pulled from Infisical at plan/apply time.
 

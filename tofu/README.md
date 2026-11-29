@@ -15,7 +15,7 @@ Every provider credential is read from the root of the Infisical `opentofu` proj
   - Brandon Wees: API Tokens:Edit, Account Settings:Read
   - bwees.io: Zone:Read, DNS:Edit
   - bwees.dev: Zone:Read, DNS:Edit
-- `GITHUB_TOKEN`: GitHub token with admin access to repository webhooks on `bwees/homelab`
+- `GITHUB_TOKEN`: GitHub token on `bwees/homelab` with write access to webhooks and administration (deploy keys)
 - `B2_APPLICATION_KEY_ID` / `B2_APPLICATION_KEY`: Backblaze B2 application key for all buckets, with `writeKeys` and `writeBuckets`
 - `OPWAN_API_KEY`: opwan API key
 - `TAILSCALE_OAUTH_CLIENT_ID` / `TAILSCALE_OAUTH_CLIENT_SECRET`: Tailscale OAuth client with all scopes

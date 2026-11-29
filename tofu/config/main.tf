@@ -53,6 +53,13 @@ module "flux_webhooks" {
   domain     = "bwees.io"
 }
 
+module "flux_deploy_keys" {
+  source = "../modules/flux-deploy-keys"
+
+  clusters   = toset(local.clusters)
+  repository = "homelab"
+}
+
 module "infisical" {
   source = "../modules/infisical"
 

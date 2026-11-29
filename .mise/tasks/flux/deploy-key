@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="Write a cluster's tofu-managed GitHub deploy key to flux-system/flux-system"
+#USAGE arg "<host>"
+#USAGE arg "[cluster]" help="Defaults to host"
+#USAGE arg "[user]" default="bwees"
+set -euo pipefail
+
+cluster="${usage_cluster:-$usage_host}"
+tf() { mise -C tofu run -q tofu -- "$@"; }
+
+echo "==> Seeding the Flux deploy key for $cluster"
+tf init -input=false >/dev/null
+tf output -json flux_deploy_keys |
+  jq --arg cluster "$cluster" '.[$cluster] // error("no tofu deploy key for \($cluster)") | {
+    apiVersion: "v1",
+    kind: "Secret",
+    metadata: {name: "flux-system", namespace: "flux-system"},
+    stringData: .
+  }' |
+  ssh "$usage_user@$usage_host" sudo k3s kubectl apply --server-side --force-conflicts -f -

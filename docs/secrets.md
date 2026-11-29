@@ -42,5 +42,21 @@ dataFrom:
 
 ## New cluster
 
-`mise run bootstrap <host>` seeds `secrets/infisical-universal-auth` from tofu's
-`infisical_cluster_credentials` output. Add the cluster to `local.clusters` and apply first.
+Add the cluster to `local.clusters` in [locals.tf](../tofu/config/locals.tf) and apply. Tofu creates
+its Infisical identity and its read-only GitHub deploy key (`flux-<cluster>`, ed25519).
+
+`mise run bootstrap <host>` then seeds both from tofu outputs:
+
+- `secrets/infisical-universal-auth` from `infisical_cluster_credentials` (`mise run infisical:seed`)
+- `flux-system/flux-system` from `flux_deploy_keys` (`mise run flux:deploy-key`)
+
+Removing a cluster from `local.clusters` deletes its identity and deploy key.
+
+## Rotating a Flux deploy key
+
+```bash
+tofu apply -replace='module.flux_deploy_keys.tls_private_key.flux["<cluster>"]'
+mise run flux:deploy-key <host>
+```
+
+Tofu state holds the private keys.

@@ -16,11 +16,7 @@ echo "==> Creating namespaces"
 printf 'apiVersion: v1\nkind: Namespace\nmetadata: {name: %s}\n---\n' secrets flux-system | apply
 
 mise run infisical:seed "$usage_host" "$cluster" "$usage_user"
-
-echo "==> Creating the Flux git deploy key"
-secret=$(flux create secret git flux-system --url="$(yq .spec.sync.url "$instance")" --ssh-key-algorithm=ed25519 --export)
-yq '.stringData."identity.pub"' <<<"$secret" | gh repo deploy-key add - --title "flux-$cluster"
-apply <<<"$secret"
+mise run flux:deploy-key "$usage_host" "$cluster" "$usage_user"
 
 echo "==> Installing flux-operator"
 helm template flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator \
