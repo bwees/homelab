@@ -4,7 +4,7 @@ Used to manage third-party services with IaC.
 
 ## Credentials
 
-Only these come from the environment (`tofu/.env` locally, repository secrets in CI):
+Run `infisical login` once, then `tofu <args>` anywhere under `tofu/`. mise aliases it to `mise run tofu --`, which runs in `config/` and injects these from the `/bootstrap` folder of the Infisical `opentofu` project, `prod` environment. CI reads them from repository secrets.
 
 - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`: Cloudflare R2 token with read and write access to the `homelab-tofu-state` bucket
 - `INFISICAL_UNIVERSAL_AUTH_CLIENT_ID` / `INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET`: Infisical machine identity with the org Admin role, also a member of the `opentofu` project

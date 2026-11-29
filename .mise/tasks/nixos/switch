@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Build and switch a host to its NixOS configuration"
+#USAGE arg "<host>"
+#USAGE arg "[user]" default="bwees"
+set -euo pipefail
+
+remote="$usage_user@$usage_host"
+nixos-rebuild switch --flake "./nixos#$usage_host" \
+  --target-host "$remote" --build-host "$remote" --sudo --no-reexec

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Provision a new machine from scratch with nixos-anywhere"
+#USAGE arg "<host>"
+#USAGE arg "<ip>"
+#USAGE arg "[user]" default="root"
+set -euo pipefail
+
+nix run github:nix-community/nixos-anywhere -- --flake "./nixos#$usage_host" "$usage_user@$usage_ip"

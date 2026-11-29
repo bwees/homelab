@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Update the NixOS flake inputs"
+set -euo pipefail
+
+nix flake update --flake ./nixos

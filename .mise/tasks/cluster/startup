@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#MISE description="Wait for a powered-on cluster to settle, then resume Flux"
+#USAGE arg "<cluster>"
+set -euo pipefail
+
+k() { kubectl --context "$usage_cluster" "$@"; }
+
+echo "==> Waiting for the $usage_cluster API server"
+until k get --raw /readyz >/dev/null 2>&1; do sleep 5; done
+
+echo "==> Waiting for nodes to be Ready"
+k wait --for=condition=Ready nodes --all --timeout=15m
+
+echo "==> Waiting for miroir volumes to resync"
+k wait --for=jsonpath='{.status.phase}'=Ready miroirvolumes --all -A --timeout=30m >/dev/null
+
+split=$(k get miroirvolumes -A -o json |
+  jq -r '.items[] | select([.status.perNode[]?.splitBrain] | any) | .metadata.name')
+if [ -n "$split" ]; then
+  echo "!!! split brain, resolve before resuming Flux:"
+  echo "$split"
+  exit 1
+fi
+
+echo "==> Uncordoning nodes and resuming Flux"
+k uncordon $(k get nodes -o jsonpath='{.items[*].metadata.name}')
+flux --context "$usage_cluster" resume source git flux-system -n flux-system
+
+k get nodes

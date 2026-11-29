@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+#MISE description="Install Flux on a fresh k3s cluster"
+#USAGE arg "<host>"
+#USAGE arg "[cluster]" help="Defaults to host"
+#USAGE arg "[user]" default="bwees"
+set -euo pipefail
+
+cluster="${usage_cluster:-$usage_host}"
+flux_dir=kubernetes/apps/base/flux-system
+instance="$flux_dir/flux-instance/app/fluxinstance.yaml"
+
+kube() { ssh "$usage_user@$usage_host" sudo k3s kubectl "$@"; }
+apply() { kube apply --server-side --force-conflicts "$@" -f -; }
+
+echo "==> Creating namespaces"
+printf 'apiVersion: v1\nkind: Namespace\nmetadata: {name: %s}\n---\n' secrets flux-system | apply
+
+mise run infisical:seed "$usage_host" "$cluster" "$usage_user"
+
+echo "==> Creating the Flux git deploy key"
+secret=$(flux create secret git flux-system --url="$(yq .spec.sync.url "$instance")" --ssh-key-algorithm=ed25519 --export)
+yq '.stringData."identity.pub"' <<<"$secret" | gh repo deploy-key add - --title "flux-$cluster"
+apply <<<"$secret"
+
+echo "==> Installing flux-operator"
+helm template flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator \
+  --version "$(yq .spec.ref.tag "$flux_dir/flux-operator/app/ocirepository.yaml")" \
+  --namespace flux-system | apply -n flux-system
+
+echo "==> Applying the FluxInstance for $cluster"
+kube wait --for=condition=Available deploy/flux-operator -n flux-system --timeout=5m
+sed "s|\${CLUSTER}|$cluster|g" "$instance" | apply -n flux-system
+
+echo "==> $cluster bootstrapped; Flux will now reconcile kubernetes/clusters/$cluster"

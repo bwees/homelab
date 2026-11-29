@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="Write a cluster's Infisical machine identity to secrets/infisical-universal-auth"
+#USAGE arg "<host>"
+#USAGE arg "[cluster]" help="Defaults to host"
+#USAGE arg "[user]" default="bwees"
+set -euo pipefail
+
+cluster="${usage_cluster:-$usage_host}"
+tf() { mise -C tofu run -q tofu -- "$@"; }
+
+echo "==> Seeding Infisical credentials for $cluster"
+tf init -input=false >/dev/null
+tf output -json infisical_cluster_credentials |
+  jq --arg cluster "$cluster" '.[$cluster] // error("no tofu credentials for \($cluster)") | {
+    apiVersion: "v1",
+    kind: "Secret",
+    metadata: {name: "infisical-universal-auth", namespace: "secrets"},
+    stringData: {clientId: .client_id, clientSecret: .client_secret}
+  }' |
+  ssh "$usage_user@$usage_host" sudo k3s kubectl apply --server-side --force-conflicts -f -
