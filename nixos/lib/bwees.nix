@@ -21,6 +21,12 @@
   services.openssh.enable = true;
   services.openssh.settings.PasswordAuthentication = false;
   services.openssh.settings.KbdInteractiveAuthentication = false;
+  services.openssh.hostKeys = [
+    {
+      type = "ed25519";
+      path = "/etc/ssh/ssh_host_ed25519_key";
+    }
+  ];
 
   users.users.root.openssh.authorizedKeys.keys = lib.concatLists [
     config.users.users.bwees.openssh.authorizedKeys.keys
