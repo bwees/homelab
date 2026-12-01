@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/bwees/eglantine-fedora:daily-20261129@sha256:bcd34e52578e8b09f8a3584cfc8250a80bde6d7456ff0cbba14b1b4482be454d
+          image: ghcr.io/bwees/eglantine-fedora:daily-20261130@sha256:79da7999452a93faa1a063bff2989f22272e87dc74d282bc891ec8b93a3d36a0
           command: [/bin/bash, /opt/fenrir/launch.sh]
           securityContext:
             # Wolf hotplugs controllers under /dev/input at runtime.
