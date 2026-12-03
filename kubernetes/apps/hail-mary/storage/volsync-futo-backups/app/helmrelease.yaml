@@ -26,3 +26,10 @@ spec:
             patch: |
               - op: remove
                 path: /spec/template/metadata/labels/helm.sh~1chart
+          # /readyz lists endpoints on the standalone, which takes up to ~3s; the chart's 1s timeout flaps.
+          - target:
+              kind: Deployment
+            patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+                value: 5
