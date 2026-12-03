@@ -15,7 +15,7 @@ spec:
           main:
             image:
               repository: ghcr.io/music-assistant/server
-              tag: '2.10.15'
+              tag: '2.11.0.dev2026120303'
             env:
               TZ: America/Chicago
             resources:
