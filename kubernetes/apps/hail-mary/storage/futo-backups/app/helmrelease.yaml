@@ -1,0 +1,81 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: futo-backups
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: futo-backups
+  values:
+    controllers:
+      main:
+        # SQLite on an RWO volume; multiple replicas need YUCCA_DATABASE_URL.
+        strategy: Recreate
+        containers:
+          main:
+            image:
+              repository: ghcr.io/futo-org/backups/standalone
+              tag: 'v1.30.0@sha256:cc7212572955490eed73e61061ad5af3fdaa85579d913e16aae1ee64fc190004'
+            env:
+              TZ: America/Chicago
+            securityContext:
+              runAsUser: 568
+              runAsGroup: 568
+              runAsNonRoot: true
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: [ALL]
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: 22676
+              readiness: *probes
+            resources:
+              requests:
+                cpu: 10m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 568
+        fsGroupChangePolicy: OnRootMismatch
+
+    # volsync-futo-backups finds the standalone by these port names.
+    service:
+      main:
+        controller: main
+        ports:
+          api:
+            port: 22676
+          restic:
+            port: 22677
+
+    route:
+      main:
+        parentRefs:
+          - name: envoy-ingress
+            namespace: networking
+        hostnames:
+          - futo-backups.bwees.dev
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: 22676
+
+    persistence:
+      data:
+        existingClaim: futo-backups-data
+        globalMounts:
+          - path: /data
+      cache:
+        type: emptyDir
+      tmp:
+        type: emptyDir

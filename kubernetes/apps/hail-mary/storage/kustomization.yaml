@@ -6,3 +6,5 @@ namespace: storage
 resources:
   - restic/ks.yaml
   - dropla/ks.yaml
+  - futo-backups/ks.yaml
+  - volsync-futo-backups/ks.yaml

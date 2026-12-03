@@ -1,0 +1,31 @@
+---
+# Nightly restic backup of ${VOLSYNC_CLAIM} to FUTO Backups. volsync-futo-backups
+# creates the repository and writes the ${APP}-futo Secret.
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: ${APP}-futo
+  annotations:
+    volsync-futo-backups.bo0tzz.me/enabled: 'true'
+spec:
+  sourcePVC: ${VOLSYNC_CLAIM}
+  trigger:
+    schedule: '${VOLSYNC_SCHEDULE_FUTO:=0 5 * * *}'
+  restic:
+    repository: ${APP}-futo
+    copyMethod: Snapshot
+    volumeSnapshotClassName: '${VOLSYNC_SNAPSHOTCLASS:=miroir}'
+    storageClassName: '${VOLSYNC_PIT_STORAGECLASS:=miroir-volsync-src}'
+    cacheStorageClassName: '${VOLSYNC_STORAGECLASS:=miroir-volsync-cache}'
+    cacheCapacity: '${VOLSYNC_CACHE_CAPACITY:=2Gi}'
+    moverSecurityContext:
+      runAsUser: ${VOLSYNC_UID:=1000}
+      runAsGroup: ${VOLSYNC_GID:=1000}
+      fsGroup: ${VOLSYNC_GID:=1000}
+    # FUTO meters transfer and prune rewrites packs.
+    pruneIntervalDays: 14
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 2
+      yearly: 1

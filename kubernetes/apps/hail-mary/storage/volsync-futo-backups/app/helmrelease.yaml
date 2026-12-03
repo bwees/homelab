@@ -1,0 +1,14 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: volsync-futo-backups
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: volsync-futo-backups
+  values:
+    # Part of every repository name; changing it orphans existing repositories.
+    clusterName: hail-mary
+    passwordSecret: volsync-futo-backups-secret
+    apiKeySecret: volsync-futo-backups-secret

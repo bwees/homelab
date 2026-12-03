@@ -22,6 +22,7 @@ spec:
       namespace: operators
   components:
     - ../../../../../components/volsync
+    - ../../../../../components/volsync-futo
   postBuild:
     substitute:
       APP: jellyfin

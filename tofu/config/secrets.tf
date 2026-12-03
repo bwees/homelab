@@ -3,6 +3,11 @@ resource "random_password" "volsync_heartbeat" {
   special = false
 }
 
+resource "random_password" "volsync_futo_restic" {
+  length  = 32
+  special = false
+}
+
 // Every folder the clusters read from Infisical. Folders are named after the app that
 // consumes them, secret names describe the value, and each ExternalSecret maps them
 // onto whatever keys its app expects.
@@ -54,6 +59,10 @@ module "infisical_secrets" {
         REPOSITORY        = module.restic.repository
         ACCESS_KEY_ID     = module.restic.key_id
         SECRET_ACCESS_KEY = module.restic.application_key
+      }
+      // API_KEY is the futo-backups standalone API key, entered by hand
+      "/volsync/futo-backups" = {
+        RESTIC_PASSWORD = random_password.volsync_futo_restic.result
       }
     },
     { for cluster in local.clusters : "/github-webhook/${cluster}" => { WEBHOOK_TOKEN = module.flux_webhooks.tokens[cluster] } },

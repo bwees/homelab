@@ -21,6 +21,7 @@ spec:
       namespace: secrets
   components:
     - ../../../../../components/volsync
+    - ../../../../../components/volsync-futo
   postBuild:
     substitute:
       APP: home-assistant

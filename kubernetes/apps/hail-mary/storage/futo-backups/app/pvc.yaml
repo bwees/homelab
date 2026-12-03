@@ -1,0 +1,11 @@
+# Holds the standalone's SQLite DB: account connection, encryption key and endpoints.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: futo-backups-data
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: miroir
+  resources:
+    requests:
+      storage: 1Gi
