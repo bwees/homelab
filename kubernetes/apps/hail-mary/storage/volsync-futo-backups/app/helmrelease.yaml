@@ -12,3 +12,17 @@ spec:
     clusterName: hail-mary
     passwordSecret: volsync-futo-backups-secret
     apiKeySecret: volsync-futo-backups-secret
+  # The chart puts the Flux chart version (0.1.0+<digest>) in helm.sh/chart, and '+' is not a valid label value.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              labelSelector: app.kubernetes.io/name=volsync-futo-backups
+            patch: |
+              - op: remove
+                path: /metadata/labels/helm.sh~1chart
+          - target:
+              kind: Deployment
+            patch: |
+              - op: remove
+                path: /spec/template/metadata/labels/helm.sh~1chart
