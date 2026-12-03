@@ -12,6 +12,5 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: backube
-        namespace: storage
   values:
     manageCRDs: true

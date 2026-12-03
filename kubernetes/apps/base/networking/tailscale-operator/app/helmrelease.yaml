@@ -12,7 +12,6 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: tailscale
-        namespace: networking
   values:
     # empty → chart uses the pre-created `operator-oauth` secret (ExternalSecret)
     oauth: {}
