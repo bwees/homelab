@@ -15,7 +15,7 @@ spec:
           main:
             image:
               repository: docker.io/rhasspy/wyoming-piper
-              tag: '2.5.4'
+              tag: '2.5.5'
             env:
               TZ: America/Chicago
             args:
