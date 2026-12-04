@@ -16,7 +16,7 @@ spec:
           main:
             image:
               repository: ghcr.io/futo-org/backups/standalone
-              tag: 'v1.31.0@sha256:f543939e609be5af1cdbc4ae501063c82d258b1bcee414fb887ce1ee15152018'
+              tag: 'v1.34.0@sha256:7abc90ad36662f5691d6c93ef40c694ef5cde2485b47308f9cc407a80ef58237'
             env:
               TZ: America/Chicago
             securityContext:
