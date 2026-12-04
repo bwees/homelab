@@ -156,6 +156,11 @@ in
 
       services.lvm.boot.thin.enable = true;
 
+      # switch-root kills an initrd thin_check mid-run and leaves the pool unactivatable
+      boot.initrd.systemd.contents."/etc/lvm/lvm.conf".text = ''
+        activation/auto_activation_volume_list = [ "${miroirVolumeGroup}/root", "${miroirVolumeGroup}/etcd" ]
+      '';
+
       systemd.tmpfiles.rules = [ "z ${etcdDataDir} 0700 root root -" ];
     })
   ];
