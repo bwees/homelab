@@ -13,8 +13,8 @@ spec:
         containers:
           main:
             image:
-              repository: ghcr.io/kieraneglin/pinchflat
-              tag: latest@sha256:01b4f98aabaf3f5fe394213f7a32578c9e84e42080f52e2f8334021a4473b202
+              repository: ghcr.io/thebadfella/pinchflat-ngx
+              tag: 2026.11.3@sha256:1836ed78d46ea99755316e2cf9e5c401af04431e6fbbac779171ae397f5db717
             env:
               TZ: America/Chicago
               LOG_LEVEL: info
