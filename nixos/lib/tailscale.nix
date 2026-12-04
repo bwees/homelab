@@ -1,11 +1,13 @@
 {
   pkgs,
+  pkgs-unstable,
   ...
 }:
 
 {
   config = {
     services.tailscale.enable = true;
+    services.tailscale.package = pkgs-unstable.tailscale;
     services.tailscale.useRoutingFeatures = "server";
 
     # fixes https://tailscale.com/s/ethtool-config-udp-gro

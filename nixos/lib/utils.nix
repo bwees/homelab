@@ -1,6 +1,6 @@
 {
   nixpkgs,
-  nixpkgs-stable,
+  nixpkgs-unstable,
   disko,
 }:
 {
@@ -8,11 +8,11 @@
     configuration:
     let
       system = "x86_64-linux";
-      pkgs-stable = import nixpkgs-stable { inherit system; };
+      pkgs-unstable = import nixpkgs-unstable { inherit system; };
     in
     nixpkgs.lib.nixosSystem {
       inherit system;
-      specialArgs = { inherit pkgs-stable; };
+      specialArgs = { inherit pkgs-unstable; };
       modules = [
         disko.nixosModules.disko
         ./common.nix

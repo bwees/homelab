@@ -2,8 +2,8 @@
   description = "Homelab NixOS";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -13,12 +13,12 @@
   outputs =
     {
       nixpkgs,
-      nixpkgs-stable,
+      nixpkgs-unstable,
       disko,
       ...
     }:
     let
-      utils = import ./lib/utils.nix { inherit nixpkgs nixpkgs-stable disko; };
+      utils = import ./lib/utils.nix { inherit nixpkgs nixpkgs-unstable disko; };
     in
     {
       nixosConfigurations = builtins.mapAttrs (_: utils.mkHost) {
