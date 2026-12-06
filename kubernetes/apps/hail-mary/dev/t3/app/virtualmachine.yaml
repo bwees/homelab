@@ -41,6 +41,20 @@ spec:
             - name: cloudinit
               disk:
                 bus: virtio
+          # A LAN address lets Tailscale peers on the LAN connect directly.
+          interfaces:
+            - name: default
+              masquerade: {}
+            - name: lan
+              bridge: {}
+              # A fixed MAC keeps the same DHCP lease after a restart.
+              macAddress: 02:54:33:00:00:01
+      networks:
+        - name: default
+          pod: {}
+        - name: lan
+          multus:
+            networkName: networking/lan
       volumes:
         - name: root
           dataVolume:

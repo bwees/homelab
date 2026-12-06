@@ -1,0 +1,16 @@
+---
+# VMs get their address from the LAN's DHCP server through br0, so this has no IPAM.
+# Only nodes with nixos/lib/lan-bridge.nix have br0.
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: lan
+spec:
+  config: |-
+    {
+      "cniVersion": "1.0.0",
+      "name": "lan",
+      "type": "bridge",
+      "bridge": "br0",
+      "ipam": {}
+    }
