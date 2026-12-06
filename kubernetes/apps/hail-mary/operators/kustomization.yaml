@@ -4,7 +4,9 @@ kind: Kustomization
 namespace: operators
 
 resources:
+  - cdi/ks.yaml
   - descheduler/ks.yaml
+  - kubevirt/ks.yaml
   - pod-gc/ks.yaml
 
 components:

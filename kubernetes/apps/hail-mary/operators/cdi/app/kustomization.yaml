@@ -1,0 +1,17 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ./operator.yaml
+  - ./cr.yaml
+
+patches:
+  # Import scratch volumes are temporary. The default miroir class keeps released volumes.
+  - target:
+      kind: CDI
+      name: cdi
+    patch: |
+      - op: add
+        path: /spec/config/scratchSpaceStorageClass
+        value: miroir-volsync-cache
