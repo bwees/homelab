@@ -1,0 +1,52 @@
+---
+# CDI imports the generic NixOS base image one time. The base installs the flake
+# config named in cloud-init, then comin keeps it current.
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: t3
+spec:
+  runStrategy: Always
+  dataVolumeTemplates:
+    - metadata:
+        name: t3-root
+      spec:
+        source:
+          registry:
+            url: docker://ghcr.io/bwees/nixos-vm-base:latest
+        storage:
+          storageClassName: miroir
+          accessModes:
+            - ReadWriteOnce
+          volumeMode: Filesystem
+          resources:
+            requests:
+              storage: 64Gi
+  template:
+    spec:
+      # The other nodes have no /dev/kvm.
+      nodeSelector:
+        kubernetes.io/hostname: xenonite
+      domain:
+        cpu:
+          cores: 6
+        resources:
+          requests:
+            memory: 16Gi
+        devices:
+          disks:
+            - name: root
+              disk:
+                bus: virtio
+            - name: cloudinit
+              disk:
+                bus: virtio
+      volumes:
+        - name: root
+          dataVolume:
+            name: t3-root
+        - name: cloudinit
+          cloudInitNoCloud:
+            userDataSecretRef:
+              name: t3-cloud-init
+              key: userdata

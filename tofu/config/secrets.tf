@@ -52,6 +52,9 @@ module "infisical_secrets" {
         CLIENT_ID     = module.tailscale.operator_client_id
         CLIENT_SECRET = module.tailscale.operator_client_secret
       }
+      "/t3" = {
+        TAILSCALE_AUTHKEY = module.tailscale.t3_auth_key
+      }
       "/unifi-ddns" = {
         CLOUDFLARE_API_TOKEN = module.api_tokens.tokens["unifi_ddns"]
       }

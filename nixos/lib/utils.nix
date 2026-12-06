@@ -4,6 +4,27 @@
   disko,
   comin,
 }:
+let
+  # VMs have no disks to partition, so they skip common.nix.
+  vmSystem =
+    extraModules: configuration:
+    let
+      system = "x86_64-linux";
+      # claude-code is unfree.
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    in
+    nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = { inherit pkgs-unstable; };
+      modules = extraModules ++ [
+        ./vm.nix
+        configuration
+      ];
+    };
+in
 {
   mkHost =
     configuration:
@@ -21,4 +42,12 @@
         configuration
       ];
     };
+
+  mkVm = vmSystem [
+    comin.nixosModules.comin
+    ./comin.nix
+  ];
+
+  # The base image has no comin: its config is unknown until cloud-init runs.
+  mkVmBase = vmSystem [ ];
 }

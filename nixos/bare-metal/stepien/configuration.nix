@@ -5,6 +5,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../lib/hp-g3-bios.nix
     ../../lib/beszel-intel-gpu.nix
     ../../lib/k3s.nix
     ../../lib/miroir.nix

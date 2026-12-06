@@ -1,0 +1,56 @@
+name: NixOS VM base image
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - nixos/vms/base/**
+      - nixos/lib/vm.nix
+      - .github/workflows/nixos-image.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  vm-base:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reclaim disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      # make-disk-image builds the qcow2 inside a VM; without KVM it falls back
+      # to emulation and takes hours.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            system-features = nixos-test benchmark big-parallel kvm
+
+      - name: Build image
+        run: nix build ./nixos#vm-base-image -o image.tar.gz --print-build-logs
+
+      - name: Push image
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gzip -dc image.tar.gz > image.tar
+          nix shell nixpkgs#skopeo -c skopeo copy --dest-creds "${GHCR_USER}:${GHCR_TOKEN}" \
+            docker-archive:image.tar docker://ghcr.io/bwees/nixos-vm-base:latest

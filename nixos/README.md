@@ -1,9 +1,14 @@
 # NixOS
 
 NixOS is used to manage all homelab nodes that support it. Each host has its own
-directory under `nixos/hosts/` which contains the NixOS configuration for that host.
+directory under `nixos/bare-metal/` which contains the NixOS configuration for that host.
 Settings shared by every host live in `lib/common.nix`, and the hail-mary nodes share
-`hosts/hail-mary/common.nix`.
+`bare-metal/hail-mary/common.nix`.
+
+KubeVirt VMs live under `nixos/vms/`. They use `lib/vm.nix` instead of `lib/common.nix`.
+Every VM boots the `vms/base` image. Its cloud-init writes a flake reference, for example
+`github:bwees/homelab?dir=nixos#t3`, to `/var/lib/vm-flake`. The base installs that config
+and reboots into it, and comin then applies it from `main`.
 
 ## Generate Hardware Configuration
 

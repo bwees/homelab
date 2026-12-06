@@ -6,3 +6,4 @@ resources:
   - namespace.yaml
   - gitea/ks.yaml
   - gitea-mirror/ks.yaml
+  - t3/ks.yaml

@@ -1,0 +1,23 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: kubevirt
+spec:
+  interval: 1h
+  retryInterval: 2m
+  timeout: 15m
+  prune: true
+  wait: true
+  # The KubeVirt CR reports a phase instead of a Ready condition. Deployed means
+  # virt-api's webhooks are up, so dependents can create VirtualMachines.
+  healthCheckExprs:
+    - apiVersion: kubevirt.io/v1
+      kind: KubeVirt
+      current: status.phase == 'Deployed'
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  path: ./kubernetes/apps/hail-mary/operators/kubevirt/app
+  targetNamespace: kubevirt

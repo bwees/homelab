@@ -16,6 +16,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       nixpkgs-unstable,
       disko,
@@ -34,12 +35,22 @@
     in
     {
       nixosConfigurations = builtins.mapAttrs (_: utils.mkHost) {
-        grace = ./hosts/hail-mary/grace/configuration.nix;
-        rocky = ./hosts/hail-mary/rocky/configuration.nix;
-        astrophage = ./hosts/hail-mary/astrophage/configuration.nix;
-        xenonite = ./hosts/hail-mary/xenonite/configuration.nix;
-        stepien = ./hosts/stepien/configuration.nix;
-        eridani = ./hosts/eridani/configuration.nix;
+        grace = ./bare-metal/hail-mary/grace/configuration.nix;
+        rocky = ./bare-metal/hail-mary/rocky/configuration.nix;
+        astrophage = ./bare-metal/hail-mary/astrophage/configuration.nix;
+        xenonite = ./bare-metal/hail-mary/xenonite/configuration.nix;
+        stepien = ./bare-metal/stepien/configuration.nix;
+        eridani = ./bare-metal/eridani/configuration.nix;
+      }
+      // builtins.mapAttrs (_: utils.mkVm) {
+        t3 = ./vms/t3/configuration.nix;
+      }
+      // {
+        vm-base = utils.mkVmBase ./vms/base/configuration.nix;
+      };
+
+      packages.x86_64-linux.vm-base-image = nixpkgs.legacyPackages.x86_64-linux.callPackage ./vms/base/image.nix {
+        diskImage = self.nixosConfigurations.vm-base.config.system.build.image;
       };
     };
 }
