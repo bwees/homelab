@@ -6,6 +6,7 @@
   imports = [
     ./hardware-configuration.nix
     ../common.nix
+    ../../hp-g3.nix
     ../../../lib/beszel-intel-gpu.nix
     ../../../lib/iot-vlan.nix
   ];
