@@ -18,4 +18,9 @@ in
 
   services.k3s.tokenFile = "/etc/rancher/k3s/cluster-token";
   services.k3s.serverAddr = lib.mkIf (!config.services.k3s.clusterInit) initServerAddr;
+
+  # comin switches all nodes within minutes of each other. Restarting k3s on more than
+  # one etcd member at a time loses quorum, so k3s restarts are done by hand, one node
+  # at a time, with `mise run nixos:restart-k3s`.
+  systemd.services.k3s.restartIfChanged = false;
 }

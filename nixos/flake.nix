@@ -8,6 +8,10 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    comin = {
+      url = "github:nlewo/comin/v0.14.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -15,10 +19,18 @@
       nixpkgs,
       nixpkgs-unstable,
       disko,
+      comin,
       ...
     }:
     let
-      utils = import ./lib/utils.nix { inherit nixpkgs nixpkgs-unstable disko; };
+      utils = import ./lib/utils.nix {
+        inherit
+          nixpkgs
+          nixpkgs-unstable
+          disko
+          comin
+          ;
+      };
     in
     {
       nixosConfigurations = builtins.mapAttrs (_: utils.mkHost) {

@@ -2,6 +2,7 @@
   nixpkgs,
   nixpkgs-unstable,
   disko,
+  comin,
 }:
 {
   mkHost =
@@ -15,6 +16,7 @@
       specialArgs = { inherit pkgs-unstable; };
       modules = [
         disko.nixosModules.disko
+        comin.nixosModules.comin
         ./common.nix
         configuration
       ];

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Restart k3s on a host and wait until its node is Ready again"
+#USAGE arg "<host>"
+#USAGE arg "[user]" default="bwees"
+set -euo pipefail
+
+readonly READY_TIMEOUT="10m"
+
+ssh "$usage_user@$usage_host" "
+  set -euo pipefail
+  sudo systemctl restart k3s
+  until k3s kubectl get --raw /readyz >/dev/null 2>&1; do sleep 5; done
+  k3s kubectl wait --for=condition=Ready 'node/$usage_host' --timeout=$READY_TIMEOUT
+"
