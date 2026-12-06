@@ -1,9 +1,9 @@
 # NixOS
 
 NixOS is used to manage all homelab nodes that support it. Each host has its own
-directory under `nixos/hosts/` which contains the NixOS configuration for that host.
+directory under `nixos/bare-metal/` which contains the NixOS configuration for that host.
 Settings shared by every host live in `lib/common.nix`, and the hail-mary nodes share
-`hosts/hail-mary/common.nix`.
+`bare-metal/hail-mary/common.nix`.
 
 ## Generate Hardware Configuration
 

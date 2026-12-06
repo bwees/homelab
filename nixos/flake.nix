@@ -34,12 +34,12 @@
     in
     {
       nixosConfigurations = builtins.mapAttrs (_: utils.mkHost) {
-        grace = ./hosts/hail-mary/grace/configuration.nix;
-        rocky = ./hosts/hail-mary/rocky/configuration.nix;
-        astrophage = ./hosts/hail-mary/astrophage/configuration.nix;
-        xenonite = ./hosts/hail-mary/xenonite/configuration.nix;
-        stepien = ./hosts/stepien/configuration.nix;
-        eridani = ./hosts/eridani/configuration.nix;
+        grace = ./bare-metal/hail-mary/grace/configuration.nix;
+        rocky = ./bare-metal/hail-mary/rocky/configuration.nix;
+        astrophage = ./bare-metal/hail-mary/astrophage/configuration.nix;
+        xenonite = ./bare-metal/hail-mary/xenonite/configuration.nix;
+        stepien = ./bare-metal/stepien/configuration.nix;
+        eridani = ./bare-metal/eridani/configuration.nix;
       };
     };
 }
