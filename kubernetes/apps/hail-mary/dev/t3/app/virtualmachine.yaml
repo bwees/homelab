@@ -41,9 +41,6 @@ spec:
             - name: cloudinit
               disk:
                 bus: virtio
-      networks:
-        - name: default
-          pod: {}
       volumes:
         - name: root
           dataVolume:

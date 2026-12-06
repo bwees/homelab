@@ -105,4 +105,7 @@ resource "tailscale_tailnet_key" "t3" {
   // a new root disk needs a valid key
   recreate_if_invalid = "always"
   tags                = ["tag:nixos"]
+
+  // the creator must own tag:nixos first
+  depends_on = [tailscale_acl.acls]
 }
