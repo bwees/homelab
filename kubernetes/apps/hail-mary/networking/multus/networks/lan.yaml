@@ -6,11 +6,25 @@ kind: NetworkAttachmentDefinition
 metadata:
   name: lan
 spec:
+  # Without IPv6 off, the pod-side interfaces get link-local addresses and the
+  # router lists them as LAN clients. "default" also covers the bridge and tap
+  # that KubeVirt creates after this runs. The guest has its own IPv6 stack.
   config: |-
     {
       "cniVersion": "1.0.0",
       "name": "lan",
-      "type": "bridge",
-      "bridge": "br0",
-      "ipam": {}
+      "plugins": [
+        {
+          "type": "bridge",
+          "bridge": "br0",
+          "ipam": {}
+        },
+        {
+          "type": "tuning",
+          "sysctl": {
+            "net.ipv6.conf.IFNAME.disable_ipv6": "1",
+            "net.ipv6.conf.default.disable_ipv6": "1"
+          }
+        }
+      ]
     }

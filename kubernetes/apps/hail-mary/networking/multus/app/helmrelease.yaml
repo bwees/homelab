@@ -39,6 +39,7 @@ spec:
               - -av
               - /plugins/macvlan
               - /plugins/static
+              - /plugins/tuning
               - /host/opt/cni/bin/
     multus:
       resources:
