@@ -47,6 +47,5 @@ spec:
             name: t3-root
         - name: cloudinit
           cloudInitNoCloud:
-            userDataSecretRef:
+            secretRef:
               name: t3-cloud-init
-              key: userdata
