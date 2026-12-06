@@ -5,7 +5,8 @@ resource "tailscale_acl" "acls" {
         "tag:ci" : [var.admin],
 
         // platform tags
-        "tag:nixos" : [var.admin],
+        // lets tofu mint the t3 VM key
+        "tag:nixos" : [var.admin, "tag:kube-operator"],
         "tag:kube-operator" : [var.admin, "tag:kube-operator"],
         "tag:kube-service" : [var.admin, "tag:kube-operator"],
       },
@@ -60,6 +61,11 @@ resource "tailscale_dns_preferences" "preferences" {
   magic_dns = true
 }
 
+// `t3 serve --tailscale-serve` needs tailnet HTTPS certificates.
+resource "tailscale_tailnet_settings" "settings" {
+  https_enabled = true
+}
+
 resource "tailscale_dns_nameservers" "nameservers" {
   nameservers = [
     "1.1.1.1",
@@ -87,4 +93,16 @@ resource "tailscale_oauth_client" "operator" {
   description = "kubernetes operator"
   scopes      = ["devices:core", "auth_keys", "services"]
   tags        = ["tag:kube-operator"]
+}
+
+// cloud-init gives this key to the t3 VM on first boot.
+resource "tailscale_tailnet_key" "t3" {
+  description   = "t3 code guest"
+  reusable      = true
+  ephemeral     = false
+  preauthorized = true
+  expiry        = 7776000
+  // a new root disk needs a valid key
+  recreate_if_invalid = "always"
+  tags                = ["tag:nixos"]
 }
