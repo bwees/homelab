@@ -5,8 +5,10 @@ directory under `nixos/bare-metal/` which contains the NixOS configuration for t
 Settings shared by every host live in `lib/common.nix`, and the hail-mary nodes share
 `bare-metal/hail-mary/common.nix`.
 
-KubeVirt VMs live under `nixos/vms/`. They skip `lib/common.nix`, and comin applies
-their config from `main`.
+KubeVirt VMs live under `nixos/vms/`. They use `lib/vm.nix` instead of `lib/common.nix`.
+Every VM boots the `vms/base` image. Its cloud-init writes a flake reference, for example
+`github:bwees/homelab?dir=nixos#t3`, to `/var/lib/vm-flake`. The base installs that config
+and reboots into it, and comin then applies it from `main`.
 
 ## Generate Hardware Configuration
 

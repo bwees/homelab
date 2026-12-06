@@ -1,6 +1,6 @@
 ---
-# CDI imports the image one time. After that, comin in the VM applies
-# nixosConfigurations.t3 from main.
+# CDI imports the generic NixOS base image one time. The base installs the flake
+# config named in cloud-init, then comin keeps it current.
 apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
@@ -13,7 +13,7 @@ spec:
       spec:
         source:
           registry:
-            url: docker://ghcr.io/bwees/homelab-t3:latest
+            url: docker://ghcr.io/bwees/nixos-vm-base:latest
         storage:
           storageClassName: miroir
           accessModes:

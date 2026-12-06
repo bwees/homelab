@@ -44,10 +44,13 @@
       }
       // builtins.mapAttrs (_: utils.mkVm) {
         t3 = ./vms/t3/configuration.nix;
+      }
+      // {
+        vm-base = utils.mkVmBase ./vms/base/configuration.nix;
       };
 
-      packages.x86_64-linux.t3-oci = nixpkgs.legacyPackages.x86_64-linux.callPackage ./vms/t3/oci-image.nix {
-        diskImage = self.nixosConfigurations.t3.config.system.build.image;
+      packages.x86_64-linux.vm-base-image = nixpkgs.legacyPackages.x86_64-linux.callPackage ./vms/base/image.nix {
+        diskImage = self.nixosConfigurations.vm-base.config.system.build.image;
       };
     };
 }

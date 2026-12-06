@@ -1,11 +1,12 @@
-name: NixOS image
+name: NixOS VM base image
 
 on:
   push:
     branches:
       - main
     paths:
-      - nixos/**
+      - nixos/vms/base/**
+      - nixos/lib/vm.nix
       - .github/workflows/nixos-image.yml
   workflow_dispatch:
 
@@ -17,7 +18,7 @@ permissions:
   packages: write
 
 jobs:
-  t3:
+  vm-base:
     runs-on: ubuntu-latest
     steps:
       - name: Reclaim disk space
@@ -43,7 +44,7 @@ jobs:
             system-features = nixos-test benchmark big-parallel kvm
 
       - name: Build image
-        run: nix build ./nixos#t3-oci -o image.tar.gz --print-build-logs
+        run: nix build ./nixos#vm-base-image -o image.tar.gz --print-build-logs
 
       - name: Push image
         env:
@@ -52,4 +53,4 @@ jobs:
         run: |
           gzip -dc image.tar.gz > image.tar
           nix shell nixpkgs#skopeo -c skopeo copy --dest-creds "${GHCR_USER}:${GHCR_TOKEN}" \
-            docker-archive:image.tar docker://ghcr.io/bwees/homelab-t3:latest
+            docker-archive:image.tar docker://ghcr.io/bwees/nixos-vm-base:latest

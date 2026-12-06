@@ -2,7 +2,6 @@
   config,
   pkgs,
   pkgs-unstable,
-  modulesPath,
   ...
 }:
 
@@ -41,13 +40,7 @@ let
   browserDir = "/home/bwees/.t3/tools/chrome-headless-shell/linux64/${t3.chromeVersion}";
 in
 {
-  imports = [
-    (modulesPath + "/virtualisation/kubevirt.nix")
-    ../../lib/base-packages.nix
-    ../../lib/bwees.nix
-    ../../lib/garbage-collect.nix
-    ../../lib/tailscale.nix
-  ];
+  imports = [ ../../lib/tailscale.nix ];
 
   system.stateVersion = "26.11";
   networking.hostName = "t3";
