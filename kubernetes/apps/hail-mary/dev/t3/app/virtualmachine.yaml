@@ -1,0 +1,55 @@
+---
+# CDI imports the image one time. After that, comin in the VM applies
+# nixosConfigurations.t3 from main.
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: t3
+spec:
+  runStrategy: Always
+  dataVolumeTemplates:
+    - metadata:
+        name: t3-root
+      spec:
+        source:
+          registry:
+            url: docker://ghcr.io/bwees/homelab-t3:latest
+        storage:
+          storageClassName: miroir
+          accessModes:
+            - ReadWriteOnce
+          volumeMode: Filesystem
+          resources:
+            requests:
+              storage: 64Gi
+  template:
+    spec:
+      # The other nodes have no /dev/kvm.
+      nodeSelector:
+        kubernetes.io/hostname: xenonite
+      domain:
+        cpu:
+          cores: 6
+        resources:
+          requests:
+            memory: 16Gi
+        devices:
+          disks:
+            - name: root
+              disk:
+                bus: virtio
+            - name: cloudinit
+              disk:
+                bus: virtio
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: root
+          dataVolume:
+            name: t3-root
+        - name: cloudinit
+          cloudInitNoCloud:
+            userDataSecretRef:
+              name: t3-cloud-init
+              key: userdata

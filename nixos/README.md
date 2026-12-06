@@ -5,6 +5,9 @@ directory under `nixos/bare-metal/` which contains the NixOS configuration for t
 Settings shared by every host live in `lib/common.nix`, and the hail-mary nodes share
 `bare-metal/hail-mary/common.nix`.
 
+KubeVirt VMs live under `nixos/vms/`. They skip `lib/common.nix`, and comin applies
+their config from `main`.
+
 ## Generate Hardware Configuration
 
 ```bash

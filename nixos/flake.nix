@@ -16,6 +16,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       nixpkgs-unstable,
       disko,
@@ -40,6 +41,13 @@
         xenonite = ./bare-metal/hail-mary/xenonite/configuration.nix;
         stepien = ./bare-metal/stepien/configuration.nix;
         eridani = ./bare-metal/eridani/configuration.nix;
+      }
+      // builtins.mapAttrs (_: utils.mkVm) {
+        t3 = ./vms/t3/configuration.nix;
+      };
+
+      packages.x86_64-linux.t3-oci = nixpkgs.legacyPackages.x86_64-linux.callPackage ./vms/t3/oci-image.nix {
+        diskImage = self.nixosConfigurations.t3.config.system.build.image;
       };
     };
 }
