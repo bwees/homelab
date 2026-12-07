@@ -41,6 +41,11 @@ spec:
             - name: cloudinit
               disk:
                 bus: virtio
+            # The guest mounts this from /dev/disk/by-id/virtio-op-token.
+            - name: op-token
+              serial: op-token
+              disk:
+                bus: virtio
           # A LAN address lets Tailscale peers on the LAN connect directly.
           interfaces:
             - name: default
@@ -63,3 +68,6 @@ spec:
           cloudInitNoCloud:
             secretRef:
               name: t3-cloud-init
+        - name: op-token
+          secret:
+            secretName: t3-op

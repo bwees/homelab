@@ -23,6 +23,7 @@ let
       jq
       mise
       nodejs_22
+      openssh
       pnpm
       python3
       ripgrep
@@ -40,7 +41,10 @@ let
   browserDir = "/home/bwees/.t3/tools/chrome-headless-shell/linux64/${t3.chromeVersion}";
 in
 {
-  imports = [ ../../lib/tailscale.nix ];
+  imports = [
+    ../../lib/tailscale.nix
+    ./ssh-keys.nix
+  ];
 
   system.stateVersion = "26.11";
   networking.hostName = "t3";
