@@ -25,7 +25,7 @@ resource "infisical_secret_folder" "top_level" {
   lifecycle {
     precondition {
       condition     = can(regex(local.folder_path_pattern, each.value))
-      error_message = "Folder paths are one or two kebab-case levels deep, e.g. /hermes or /github-webhook/hail-mary."
+      error_message = "Folder paths are one or two kebab-case levels deep, e.g. /gatus or /github-webhook/hail-mary."
     }
   }
 }
@@ -41,7 +41,7 @@ resource "infisical_secret_folder" "nested" {
   lifecycle {
     precondition {
       condition     = can(regex(local.folder_path_pattern, each.value))
-      error_message = "Folder paths are one or two kebab-case levels deep, e.g. /hermes or /github-webhook/hail-mary."
+      error_message = "Folder paths are one or two kebab-case levels deep, e.g. /gatus or /github-webhook/hail-mary."
     }
   }
 

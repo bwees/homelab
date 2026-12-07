@@ -13,12 +13,12 @@ Hand-entered secrets are edited in the Infisical UI.
 
 | Thing               | Convention                               | Example                             |
 | ------------------- | ---------------------------------------- | ----------------------------------- |
-| Infisical folder    | `/<app>`, the app that reads it          | `/hermes`, `/cert-manager`          |
+| Infisical folder    | `/<app>`, the app that reads it          | `/gatus`, `/cert-manager`          |
 | Per-cluster folder  | `/<app>/<cluster>`                       | `/github-webhook/hail-mary`         |
 | Per-purpose folder  | `/<app>/<purpose>`                       | `/volsync/b2`                       |
 | Secret name         | UPPER_SNAKE_CASE, names the value        | `DISCORD_BOT_TOKEN`, `PASSWORD`     |
 | ExternalSecret      | `<app>`, or `<app>-<purpose>` for extras | `zulu-notifyd`, `zulu-notifyd-apns` |
-| Kubernetes Secret   | `<app>-secret`, or `<app>-<purpose>`     | `hermes-secret`, `bind9-tsig`       |
+| Kubernetes Secret   | `<app>-secret`, or `<app>-<purpose>`     | `gatus-secret`, `bind9-tsig`       |
 
 - A secret shared between apps lives under the app that owns it. `external-dns-bind` reads `/bind9`.
 - Secret names describe the value, not the variable an app expects. The ExternalSecret template
@@ -31,7 +31,7 @@ An ExternalSecret reads one folder:
 ```yaml
 dataFrom:
   - find:
-      path: /hermes
+      path: /gatus
 ```
 
 ## Adding a secret

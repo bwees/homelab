@@ -19,13 +19,11 @@ module "infisical_secrets" {
 
   folders = [
     "/bind9",
-    "/browser",
     "/cah",
     "/envoy-dfp",
     "/gatus",
     "/github-status",
     "/gitea-mirror",
-    "/hermes",
     "/magpie",
     "/pinchflat",
     "/readme-stats",
