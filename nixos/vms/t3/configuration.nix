@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   pkgs-unstable,
   ...
@@ -50,6 +51,11 @@ in
   networking.hostName = "t3";
 
   environment.systemPackages = [ t3 ] ++ tools;
+
+  # Only prompts get mise. Scripts and non-interactive SSH commands do not.
+  programs.zsh.interactiveShellInit = ''
+    eval "$(${lib.getExe pkgs.mise} activate zsh)"
+  '';
 
   fonts.enableDefaultPackages = true;
 

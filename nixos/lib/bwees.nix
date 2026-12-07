@@ -1,12 +1,14 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
 {
   users.users.bwees = {
     isNormalUser = true;
+    shell = pkgs.zsh;
     extraGroups = [
       "wheel"
       "docker"
@@ -17,6 +19,11 @@
      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDn42VXrrAvqNscrPuZxKR1zRUldp8ZZKRVT7yFwPW97" # GH Actions Deployment SSH Key
     ];
   };
+
+  programs.zsh.enable = true;
+
+  # Without a ~/.zshrc, zsh asks new users to set one up on the first login.
+  systemd.tmpfiles.rules = [ "f /home/bwees/.zshrc 0644 bwees users -" ];
 
   services.openssh.enable = true;
   services.openssh.settings.PasswordAuthentication = false;
