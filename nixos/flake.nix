@@ -12,10 +12,20 @@
       url = "github:nlewo/comin/v0.14.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agents = {
+      url = "github:bwees/skills-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    # The agent instructions, skills and Claude settings come from here.
+    environment = {
+      url = "github:bwees/environment";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.agent-skills.follows = "agents";
+    };
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
       nixpkgs-unstable,
@@ -26,6 +36,7 @@
     let
       utils = import ./lib/utils.nix {
         inherit
+          inputs
           nixpkgs
           nixpkgs-unstable
           disko

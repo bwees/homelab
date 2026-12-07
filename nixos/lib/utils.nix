@@ -1,4 +1,5 @@
 {
+  inputs,
   nixpkgs,
   nixpkgs-unstable,
   disko,
@@ -18,7 +19,7 @@ let
     in
     nixpkgs.lib.nixosSystem {
       inherit system;
-      specialArgs = { inherit pkgs-unstable; };
+      specialArgs = { inherit inputs pkgs-unstable; };
       modules = extraModules ++ [
         ./vm.nix
         configuration
@@ -34,7 +35,7 @@ in
     in
     nixpkgs.lib.nixosSystem {
       inherit system;
-      specialArgs = { inherit pkgs-unstable; };
+      specialArgs = { inherit inputs pkgs-unstable; };
       modules = [
         disko.nixosModules.disko
         comin.nixosModules.comin

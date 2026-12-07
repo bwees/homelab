@@ -1,5 +1,42 @@
 {
   "nodes": {
+    "agents": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796611711,
+        "narHash": "sha256-75aPtNl79I8kKWdJSyk9U2LxQxAvA21WJFGeozgRmF4=",
+        "owner": "bwees",
+        "repo": "skills-flake",
+        "rev": "4e981ec444dc685bb85af399f2cdcd16b6e9a6cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwees",
+        "repo": "skills-flake",
+        "type": "github"
+      }
+    },
+    "brew-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789661079,
+        "narHash": "sha256-geVTQ51PGZ1mLULM5k7wO7qt/6xenOR/YG8X7Q3eCaI=",
+        "owner": "Homebrew",
+        "repo": "brew",
+        "rev": "edb70f031e4170c780799633a1226ff73e1077f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Homebrew",
+        "ref": "7.0.4",
+        "repo": "brew",
+        "type": "github"
+      }
+    },
     "comin": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -23,6 +60,57 @@
         "type": "github"
       }
     },
+    "config-merges": {
+      "inputs": {
+        "nixpkgs": [
+          "environment",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795899954,
+        "narHash": "sha256-hwMSYfMvlW0SdXzguuQHuqpTAferjojcD53XVufN1Es=",
+        "owner": "bwees",
+        "repo": "nix-config-merges",
+        "rev": "2ef976f1bf7f3ffe0b9818a750171927ad6b823e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwees",
+        "repo": "nix-config-merges",
+        "type": "github"
+      }
+    },
+    "darwin-custom-icons": {
+      "locked": {
+        "lastModified": 1719071371,
+        "narHash": "sha256-SPazmoL3Pls4QTiZ2CRtavecNJgzpL4GeiwafTmtdJ8=",
+        "owner": "ryanccn",
+        "repo": "nix-darwin-custom-icons",
+        "rev": "ad3e8cf49ef0b276ccf67410f544ff33d965d821",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryanccn",
+        "repo": "nix-darwin-custom-icons",
+        "type": "github"
+      }
+    },
+    "darwin-login-items": {
+      "locked": {
+        "lastModified": 1763528199,
+        "narHash": "sha256-8LQ5Wp3AJUp71Elax1R9lNkuEbO2Mrnpq+o8qpbhQyc=",
+        "owner": "uncenter",
+        "repo": "nix-darwin-login-items",
+        "rev": "ab75c315893ca206ddf9529e6e3aac6cb01b2f1a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "uncenter",
+        "repo": "nix-darwin-login-items",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -43,6 +131,37 @@
         "type": "github"
       }
     },
+    "environment": {
+      "inputs": {
+        "agent-skills": [
+          "agents"
+        ],
+        "config-merges": "config-merges",
+        "darwin-custom-icons": "darwin-custom-icons",
+        "darwin-login-items": "darwin-login-items",
+        "mattpocock-skills": "mattpocock-skills",
+        "nix-darwin": "nix-darwin",
+        "nix-homebrew": "nix-homebrew",
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "samber-golang-skills": "samber-golang-skills",
+        "vercel-skills": "vercel-skills"
+      },
+      "locked": {
+        "lastModified": 1796587624,
+        "narHash": "sha256-y4FOFlLZjY9Q47qEomsJc02Z19UMgO3Xc4RpIDFjWq0=",
+        "owner": "bwees",
+        "repo": "environment",
+        "rev": "61edd22b86397ac36c0e797b367e6918b796c2c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwees",
+        "repo": "environment",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -56,6 +175,62 @@
       "original": {
         "owner": "NixOS",
         "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793456610,
+        "narHash": "sha256-3vhd77xfZjKUYJsIwPFevIZPUAzUgZXr0RYj5NQrBwk=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "nix-darwin": {
+      "inputs": {
+        "nixpkgs": [
+          "environment",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1786845137,
+        "narHash": "sha256-oQFip+v0luP8NIxJzmiW4Wu8bILsbFWom5l0zonl8hQ=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "4cff07de74b50e64bdd68cd4e722ab5b6b35ee48",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-darwin",
+        "ref": "master",
+        "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
+    "nix-homebrew": {
+      "inputs": {
+        "brew-src": "brew-src"
+      },
+      "locked": {
+        "lastModified": 1789928041,
+        "narHash": "sha256-iV37ieTcE4ZLOYEe0VznW6dWMBe4lEL8AbK1vblyZGM=",
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "rev": "c11cccfdd36dd69b5323d70d354b2853379c2426",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
         "type": "github"
       }
     },
@@ -105,10 +280,28 @@
     },
     "root": {
       "inputs": {
+        "agents": "agents",
         "comin": "comin",
         "disko": "disko",
+        "environment": "environment",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable"
+      }
+    },
+    "samber-golang-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792741853,
+        "narHash": "sha256-RqhTRSPCDtQkcxi5vwwNh1k8yIRozQIWZgM4kTuqBu4=",
+        "owner": "samber",
+        "repo": "cc-skills-golang",
+        "rev": "246b6c4c1ab3077dee114beb9ade3bb0527dfebc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "samber",
+        "repo": "cc-skills-golang",
+        "type": "github"
       }
     },
     "treefmt-nix": {
@@ -126,6 +319,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "vercel-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793234976,
+        "narHash": "sha256-FI+bM+AtmOb4rpeQnR0XHvGhuc7XhF5NQ73zmqh6Cb0=",
+        "owner": "vercel-labs",
+        "repo": "skills",
+        "rev": "92a9a34ac3bf88e695e468b90c7bf32f163d32c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vercel-labs",
+        "repo": "skills",
         "type": "github"
       }
     }
