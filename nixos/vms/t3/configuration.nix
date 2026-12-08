@@ -3,11 +3,12 @@
   lib,
   pkgs,
   pkgs-unstable,
+  inputs,
   ...
 }:
 
 let
-  t3 = pkgs.callPackage ./t3-cli.nix { };
+  t3 = pkgs.callPackage ./t3-cli.nix { src = inputs.t3code; };
 
   # The provider CLIs come from unstable because stable is months behind their releases.
   tools =
@@ -39,7 +40,7 @@ let
 
   # T3 downloads a Chromium build that cannot run on NixOS. It uses the file at this path
   # when one exists, so put Nix's Chromium there.
-  browserDir = "/home/bwees/.t3/tools/chrome-headless-shell/linux64/${t3.chromeVersion}";
+  browserRoot = "/home/bwees/.t3/tools/chrome-headless-shell/linux64";
 in
 {
   imports = [
@@ -75,8 +76,9 @@ in
     after = [ "tailscaled-set.service" ];
     path = [ config.services.tailscale.package ] ++ tools;
     preStart = ''
-      mkdir -p ${browserDir}
-      ln -sfn ${pkgs.chromium}/bin/chromium ${browserDir}/chrome-headless-shell
+      browser_dir=${browserRoot}/$(cat ${t3}/share/t3/chrome-version)
+      mkdir -p "$browser_dir"
+      ln -sfn ${pkgs.chromium}/bin/chromium "$browser_dir/chrome-headless-shell"
     '';
     serviceConfig = {
       User = "bwees";

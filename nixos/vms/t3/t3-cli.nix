@@ -1,19 +1,12 @@
 {
   stdenv,
-  fetchurl,
   autoPatchelfHook,
+  src,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
-  pname = "t3";
-  version = "0.1.14";
-
-  src = fetchurl {
-    url = "https://github.com/pingdotgg/t3code/releases/download/v${finalAttrs.version}/t3-${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-+n2sgfxD/iOg/Kmv8d+7067hw03oCBpcMFUkYVPO0NI=";
-  };
-
-  sourceRoot = "t3-${finalAttrs.version}-linux-x64";
+stdenv.mkDerivation {
+  name = "t3";
+  inherit src;
 
   nativeBuildInputs = [ autoPatchelfHook ];
   buildInputs = [ stdenv.cc.cc.lib ];
@@ -28,11 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/libexec $out/bin
     cp -a . $out/libexec/t3
     ln -s $out/libexec/t3/t3 $out/bin/t3
-  '';
 
-  # T3 looks for its headless browser under this version. Bump it with `version`, from
-  # VERSION in apps/server/src/preview/PreviewBrowser.ts at the release tag.
-  passthru.chromeVersion = "158.0.8127.88";
+    # T3 looks for its headless browser in a directory named after this Chrome version.
+    chromeVersion=$(grep -aoE 'const VERSION = "[0-9.]+"' t3 | cut -d '"' -f 2)
+    [[ $chromeVersion =~ ^[0-9.]+$ ]]
+    mkdir -p $out/share/t3
+    echo "$chromeVersion" > $out/share/t3/chrome-version
+  '';
 
   meta = {
     description = "T3 Code";
@@ -40,4 +35,4 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "t3";
     platforms = [ "x86_64-linux" ];
   };
-})
+}
