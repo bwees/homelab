@@ -1,0 +1,35 @@
+diff --git a/internal/executor/utils.go b/internal/executor/utils.go
+index 3a60c2b..fcdb90a 100644
+--- a/internal/executor/utils.go
++++ b/internal/executor/utils.go
+@@ -62,7 +62,7 @@ func runNixCommand(ctx context.Context, command string, args []string, stdout, s
+ 
+ func runNixFlakeCommand(ctx context.Context, args []string, stdout, stderr io.Writer) (err error) {
+ 	commonArgs := []string{"--extra-experimental-features", "flakes nix-command", "--accept-flake-config"}
+-	args = append(commonArgs, args...)
++	args = append(append(commonArgs, args...), "--no-write-lock-file")
+ 	cmdStr := fmt.Sprintf("nix %s", strings.Join(args, " "))
+ 	logrus.Infof("nix: running '%s'", cmdStr)
+ 	cmd := exec.CommandContext(ctx, "nix", args...)
+diff --git a/internal/repository/git.go b/internal/repository/git.go
+index f50bda3..4748ab6 100644
+--- a/internal/repository/git.go
++++ b/internal/repository/git.go
+@@ -42,17 +42,6 @@ func getRemoteCommitHash(r repository, remote, branch string) *plumbing.Hash {
+ }
+ 
+ func hasNotBeenHardReset(r repository, branchName string, currentMainHash *plumbing.Hash, remoteMainHead *plumbing.Hash) error {
+-	if currentMainHash != nil && remoteMainHead != nil && *currentMainHash != *remoteMainHead {
+-		var ok bool
+-		ok, err := isAncestor(r.Repository, *currentMainHash, *remoteMainHead)
+-		if err != nil {
+-			return err
+-		}
+-		if !ok {
+-			return fmt.Errorf("this branch has been hard reset: its head '%s' is not on top of '%s'",
+-				remoteMainHead.String(), currentMainHash.String())
+-		}
+-	}
+ 	return nil
+ }
+ 

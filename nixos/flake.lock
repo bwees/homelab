@@ -308,14 +308,14 @@
     "t3code": {
       "flake": false,
       "locked": {
-        "lastModified": 1796502345,
-        "narHash": "sha256-l4usiuyYSuqihCZnXoUrV2TKbXDkz1aaR7L6cb+Xcok=",
+        "lastModified": 1796699231,
+        "narHash": "sha256-wpVZM7MrG4KGXOkcAQQ0kAqs132VKhKH0RL5eANcn40=",
         "type": "tarball",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz"
+        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz"
       }
     },
     "treefmt-nix": {

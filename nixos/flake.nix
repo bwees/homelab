@@ -22,7 +22,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.agent-skills.follows = "agents";
     };
-    # Renovate changes this URL but not flake.lock. Nix locks the new URL again at evaluation.
+    # Renovate changes this URL but not flake.lock. lib/comin.nix lets comin deploy it anyway.
     t3code = {
       url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz";
       flake = false;
