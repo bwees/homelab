@@ -285,8 +285,7 @@
         "disko": "disko",
         "environment": "environment",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-unstable": "nixpkgs-unstable",
-        "t3code": "t3code"
+        "nixpkgs-unstable": "nixpkgs-unstable"
       }
     },
     "samber-golang-skills": {
@@ -303,19 +302,6 @@
         "owner": "samber",
         "repo": "cc-skills-golang",
         "type": "github"
-      }
-    },
-    "t3code": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796699231,
-        "narHash": "sha256-wpVZM7MrG4KGXOkcAQQ0kAqs132VKhKH0RL5eANcn40=",
-        "type": "tarball",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz"
       }
     },
     "treefmt-nix": {

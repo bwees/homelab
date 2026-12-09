@@ -7,10 +7,9 @@
 {
   services.comin = {
     enable = true;
-    # Upstream comin stops when main is force-pushed or when flake.lock is out of date.
-    # This patch makes it deploy the latest main in both cases.
+    # Upstream comin stops when main is force-pushed. This patch makes it deploy the new main.
     package = inputs.comin.packages.${pkgs.stdenv.hostPlatform.system}.comin.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [ ./comin-follow-main.patch ];
+      patches = (old.patches or [ ]) ++ [ ./comin-allow-force-push.patch ];
       # The upstream tests expect comin to refuse a force-pushed main.
       doCheck = false;
     });
