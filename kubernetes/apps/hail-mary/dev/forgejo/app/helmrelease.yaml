@@ -18,7 +18,7 @@ spec:
           install-theme:
             image: &image
               repository: codeberg.org/forgejo/forgejo
-              tag: '17.0.2-rootless'
+              tag: '17.0.3-rootless'
             env:
               # The theme's templates work only with the Forgejo version in the theme's release notes.
               # Update both together.

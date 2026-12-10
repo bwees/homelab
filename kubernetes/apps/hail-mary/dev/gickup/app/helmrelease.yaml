@@ -24,7 +24,7 @@ spec:
           sync-avatars:
             image: &forgejoImage
               repository: codeberg.org/forgejo/forgejo
-              tag: '17.0.2-rootless'
+              tag: '17.0.3-rootless'
             env: &syncEnv
               FORGEJO_URL: http://forgejo.dev.svc.cluster.local:3000
             # FORGEJO_TOKEN is a Forgejo access token for the admin user, made by hand
