@@ -20,17 +20,33 @@ spec:
               repository: codeberg.org/forgejo/forgejo
               tag: '17.0.2-rootless'
             env:
-              # Each theme release supports one Forgejo major version. Update both together.
+              # The theme's templates work only with the Forgejo version in the theme's release notes.
+              # Update both together.
               # renovate: datasource=github-releases depName=whereareiam/forgejo-github-theme
               THEME_VERSION: 1.8.0
+            # Each start removes the old theme files, so files from an older release do not stay.
             command: [sh, -c]
             args:
               - |
                 set -eu
-                css="$GITEA_CUSTOM/public/assets/css"
-                mkdir -p "$css"
-                curl -fsSL "https://github.com/whereareiam/forgejo-github-theme/releases/download/$THEME_VERSION/theme-github-base.tar.gz" \
-                  | tar -xz -C "$css"
+                release="https://github.com/whereareiam/forgejo-github-theme/releases/download/$THEME_VERSION"
+                rm -rf "$GITEA_CUSTOM/templates" "$GITEA_CUSTOM/public"
+                mkdir -p "$GITEA_CUSTOM/public/assets/css" "$GITEA_CUSTOM/templates/custom"
+                curl -fsSL "$release/theme-github-base.tar.gz" | tar -xz -C "$GITEA_CUSTOM/public/assets/css"
+                curl -fsSL "$release/theme-github-templates.tar.gz" | tar -xz -C "$GITEA_CUSTOM"
+                curl -fsSL "$release/theme-github-wording.tar.gz" | tar -xz -C "$GITEA_CUSTOM"
+                cat > "$GITEA_CUSTOM/templates/custom/header.tmpl" <<'EOF'
+                <style>
+                  :root {
+                    --custom-file-age-color: 1;
+                    --custom-repo-size: flex;
+                    --custom-file-icons: 1;
+                    --custom-own-highlight: 1;
+                    --custom-list-avatars: inline-block;
+                    --custom-home-heatmap: 1;
+                  }
+                </style>
+                EOF
           create-admin:
             image: *image
             env: &env
