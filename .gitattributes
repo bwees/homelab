@@ -1,0 +1,3 @@
+*.yaml linguist-detectable linguist-language=YAML
+*.yml linguist-detectable linguist-language=YAML
+.terraform.lock.hcl linguist-generated
