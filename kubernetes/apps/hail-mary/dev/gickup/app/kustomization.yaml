@@ -12,3 +12,10 @@ configMapGenerator:
       - config/conf.yml
     options:
       disableNameSuffixHash: true
+  - name: gickup-scripts
+    files:
+      - scripts/common.sh
+      - scripts/sync-avatars.sh
+      - scripts/sync-visibility.sh
+    options:
+      disableNameSuffixHash: true

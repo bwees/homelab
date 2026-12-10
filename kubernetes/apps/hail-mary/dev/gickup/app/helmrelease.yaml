@@ -2,9 +2,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: gickup
-  annotations:
-    # The init script uses shell variables. Keep flux postBuild from blanking them.
-    kustomize.toolkit.fluxcd.io/substitute: disabled
 spec:
   interval: 1h
   chartRef:
@@ -24,69 +21,30 @@ spec:
         pod:
           restartPolicy: Never
         initContainers:
-          # Forgejo has no way to read a token that tofu made, so each run
-          # replaces the gickup token with the admin password from tofu.
-          forgejo-token:
+          sync-avatars:
             image: &forgejoImage
               repository: codeberg.org/forgejo/forgejo
               tag: '17.0.2-rootless'
-            env: &forgejoEnv
+            env: &syncEnv
               FORGEJO_URL: http://forgejo.dev.svc.cluster.local:3000
-              ADMIN_USERNAME: bwees
-              ADMIN_PASSWORD:
-                valueFrom:
-                  secretKeyRef:
-                    name: gickup-forgejo
-                    key: ADMIN_PASSWORD
-            command: [sh, -c]
-            args:
-              - |
-                set -eu
-                tokens="$FORGEJO_URL/api/v1/users/$ADMIN_USERNAME/tokens"
-                auth="$ADMIN_USERNAME:$ADMIN_PASSWORD"
-                curl -fsS --retry 30 --retry-all-errors --retry-delay 10 -o /dev/null -u "$auth" "$tokens"
-                curl -sS -o /dev/null -u "$auth" -X DELETE "$tokens/gickup"
-                curl -fsS -u "$auth" -H 'Content-Type: application/json' \
-                  -d '{"name":"gickup","scopes":["write:repository","write:organization","read:user"]}' \
-                  "$tokens" | sed -n 's/.*"sha1":"\([^"]*\)".*/\1/p' > /token/forgejo
-                test -s /token/forgejo
-          # gickup cannot set avatars, so this copies each GitHub avatar to the Forgejo
-          # user or org with the same name. Orgs that gickup creates get theirs on the next run.
-          sync-avatars:
+            # FORGEJO_TOKEN is a Forgejo access token for the admin user, made by hand
+            # with the scopes read:admin, write:organization, write:repository and write:user.
+            envFrom: &secrets
+              - secretRef:
+                  name: gickup-secret
+            command: [sh, /scripts/sync-avatars.sh]
+          sync-visibility:
             image: *forgejoImage
-            env: *forgejoEnv
-            command: [sh, -c]
-            args:
-              - |
-                set -eu
-                api="$FORGEJO_URL/api/v1"
-                auth="$ADMIN_USERNAME:$ADMIN_PASSWORD"
-                upload() {
-                  curl -fsSL "https://github.com/$2.png?size=460" | base64 | tr -d '\n' \
-                    | sed 's/^/{"image":"/; s/$/"}/' \
-                    | curl -fsS -o /dev/null -u "$auth" -H 'Content-Type: application/json' -d @- "$api/$1"
-                }
-                upload user/avatar "$ADMIN_USERNAME"
-                page=1
-                while orgs=$(curl -fsS -u "$auth" "$api/admin/orgs?limit=50&page=$page" \
-                  | grep -o '"name":"[^"]*"' | cut -d'"' -f4) && [ -n "$orgs" ]; do
-                  for org in $orgs; do
-                    upload "orgs/$org/avatar" "$org" || echo "no GitHub avatar for $org"
-                  done
-                  page=$((page + 1))
-                done
+            env: *syncEnv
+            envFrom: *secrets
+            command: [sh, /scripts/sync-visibility.sh]
         containers:
           main:
             image:
               repository: buddyspencer/gickup
               tag: '0.10.47'
             args: [/config/conf.yml]
-            env:
-              GITHUB_TOKEN:
-                valueFrom:
-                  secretKeyRef:
-                    name: gickup-secret
-                    key: GITHUB_TOKEN
+            envFrom: *secrets
             resources:
               requests:
                 cpu: 10m
@@ -109,7 +67,14 @@ spec:
             main:
               - path: /config
                 readOnly: true
-      token:
-        type: emptyDir
-        globalMounts:
-          - path: /token
+      scripts:
+        type: configMap
+        name: gickup-scripts
+        advancedMounts:
+          main:
+            sync-avatars:
+              - path: /scripts
+                readOnly: true
+            sync-visibility:
+              - path: /scripts
+                readOnly: true
