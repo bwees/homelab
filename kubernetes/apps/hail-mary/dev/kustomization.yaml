@@ -4,6 +4,6 @@ kind: Kustomization
 namespace: dev
 resources:
   - namespace.yaml
-  - gitea/ks.yaml
-  - gitea-mirror/ks.yaml
+  - forgejo/ks.yaml
+  - gickup/ks.yaml
   - t3/ks.yaml

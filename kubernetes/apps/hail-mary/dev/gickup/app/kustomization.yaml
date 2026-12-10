@@ -5,4 +5,10 @@ resources:
   - ocirepository.yaml
   - helmrelease.yaml
   - externalsecret.yaml
-  - pvc.yaml
+
+configMapGenerator:
+  - name: gickup-config
+    files:
+      - config/conf.yml
+    options:
+      disableNameSuffixHash: true

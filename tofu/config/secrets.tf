@@ -3,6 +3,11 @@ resource "random_password" "volsync_heartbeat" {
   special = false
 }
 
+resource "random_password" "forgejo_admin" {
+  length  = 40
+  special = false
+}
+
 resource "random_password" "volsync_futo_restic" {
   length  = 32
   special = false
@@ -23,7 +28,7 @@ module "infisical_secrets" {
     "/envoy-dfp",
     "/gatus",
     "/github-status",
-    "/gitea-mirror",
+    "/gickup",
     "/magpie",
     "/pinchflat",
     "/readme-stats",
@@ -39,6 +44,9 @@ module "infisical_secrets" {
       }
       "/external-dns" = {
         CLOUDFLARE_API_TOKEN = module.api_tokens.tokens["external_dns"]
+      }
+      "/forgejo" = {
+        ADMIN_PASSWORD = random_password.forgejo_admin.result
       }
       "/gatus" = {
         VOLSYNC_HEARTBEAT_TOKEN = random_password.volsync_heartbeat.result

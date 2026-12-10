@@ -1,0 +1,90 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gickup
+  annotations:
+    # The init script uses shell variables. Keep flux postBuild from blanking them.
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: gickup
+  values:
+    controllers:
+      main:
+        type: cronjob
+        cronjob:
+          # Finds new GitHub repos. Forgejo syncs the existing mirrors on its own.
+          schedule: '0 * * * *'
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 1
+          backoffLimit: 0
+        pod:
+          restartPolicy: Never
+        initContainers:
+          # Forgejo has no way to read a token that tofu made, so each run
+          # replaces the gickup token with the admin password from tofu.
+          forgejo-token:
+            image:
+              repository: codeberg.org/forgejo/forgejo
+              tag: '17.0.2-rootless'
+            env:
+              FORGEJO_URL: http://forgejo.dev.svc.cluster.local:3000
+              ADMIN_USERNAME: bwees
+              ADMIN_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: gickup-forgejo
+                    key: ADMIN_PASSWORD
+            command: [sh, -c]
+            args:
+              - |
+                set -eu
+                tokens="$FORGEJO_URL/api/v1/users/$ADMIN_USERNAME/tokens"
+                auth="$ADMIN_USERNAME:$ADMIN_PASSWORD"
+                curl -fsS --retry 30 --retry-all-errors --retry-delay 10 -o /dev/null -u "$auth" "$tokens"
+                curl -sS -o /dev/null -u "$auth" -X DELETE "$tokens/gickup"
+                curl -fsS -u "$auth" -H 'Content-Type: application/json' \
+                  -d '{"name":"gickup","scopes":["write:repository","write:organization","read:user"]}' \
+                  "$tokens" | sed -n 's/.*"sha1":"\([^"]*\)".*/\1/p' > /token/forgejo
+                test -s /token/forgejo
+        containers:
+          main:
+            image:
+              repository: buddyspencer/gickup
+              tag: '0.10.47'
+            args: [/config/conf.yml]
+            env:
+              GITHUB_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: gickup-secret
+                    key: GITHUB_TOKEN
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 512Mi
+
+    defaultPodOptions:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+
+    persistence:
+      config:
+        type: configMap
+        name: gickup-config
+        advancedMounts:
+          main:
+            main:
+              - path: /config
+                readOnly: true
+      token:
+        type: emptyDir
+        globalMounts:
+          - path: /token
