@@ -27,10 +27,10 @@ spec:
           # Forgejo has no way to read a token that tofu made, so each run
           # replaces the gickup token with the admin password from tofu.
           forgejo-token:
-            image:
+            image: &forgejoImage
               repository: codeberg.org/forgejo/forgejo
               tag: '17.0.2-rootless'
-            env:
+            env: &forgejoEnv
               FORGEJO_URL: http://forgejo.dev.svc.cluster.local:3000
               ADMIN_USERNAME: bwees
               ADMIN_PASSWORD:
@@ -50,6 +50,31 @@ spec:
                   -d '{"name":"gickup","scopes":["write:repository","write:organization","read:user"]}' \
                   "$tokens" | sed -n 's/.*"sha1":"\([^"]*\)".*/\1/p' > /token/forgejo
                 test -s /token/forgejo
+          # gickup cannot set avatars, so this copies each GitHub avatar to the Forgejo
+          # user or org with the same name. Orgs that gickup creates get theirs on the next run.
+          sync-avatars:
+            image: *forgejoImage
+            env: *forgejoEnv
+            command: [sh, -c]
+            args:
+              - |
+                set -eu
+                api="$FORGEJO_URL/api/v1"
+                auth="$ADMIN_USERNAME:$ADMIN_PASSWORD"
+                upload() {
+                  curl -fsSL "https://github.com/$2.png?size=460" | base64 | tr -d '\n' \
+                    | sed 's/^/{"image":"/; s/$/"}/' \
+                    | curl -fsS -o /dev/null -u "$auth" -H 'Content-Type: application/json' -d @- "$api/$1"
+                }
+                upload user/avatar "$ADMIN_USERNAME"
+                page=1
+                while orgs=$(curl -fsS -u "$auth" "$api/admin/orgs?limit=50&page=$page" \
+                  | grep -o '"name":"[^"]*"' | cut -d'"' -f4) && [ -n "$orgs" ]; do
+                  for org in $orgs; do
+                    upload "orgs/$org/avatar" "$org" || echo "no GitHub avatar for $org"
+                  done
+                  page=$((page + 1))
+                done
         containers:
           main:
             image:
