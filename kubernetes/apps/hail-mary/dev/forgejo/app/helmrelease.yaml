@@ -50,8 +50,8 @@ spec:
           create-admin:
             image: *image
             env: &env
-              FORGEJO__server__DOMAIN: git.bwees.dev
-              FORGEJO__server__ROOT_URL: https://git.bwees.dev/
+              FORGEJO__server__DOMAIN: code.bwees.io
+              FORGEJO__server__ROOT_URL: https://code.bwees.io/
               FORGEJO__server__DISABLE_SSH: 'true'
               FORGEJO__server__START_SSH_SERVER: 'false'
               FORGEJO__server__OFFLINE_MODE: 'true'
@@ -125,7 +125,8 @@ spec:
           - name: envoy-ingress
             namespace: networking
         hostnames:
-          - git.bwees.dev
+          - code.bwees.dev
+          - code.bwees.io
         rules:
           - backendRefs:
               - identifier: main
