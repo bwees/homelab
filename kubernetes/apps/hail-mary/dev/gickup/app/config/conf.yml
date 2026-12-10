@@ -9,7 +9,7 @@ source:
 destination:
   gitea:
     - url: http://forgejo.dev.svc.cluster.local:3000
-      token_file: /token/forgejo
+      token: FORGEJO_TOKEN
       # No user: each repo goes to a Forgejo user or org with the same name as its GitHub owner.
       createorg: true
       # Leave mirror.enabled off. When it is on, gickup pushes the repos itself.
