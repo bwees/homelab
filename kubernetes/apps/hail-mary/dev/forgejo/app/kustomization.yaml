@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
   - ocirepository.yaml
   - helmrelease.yaml
+  - externalsecret.yaml
   - pv.yaml
   - pvc.yaml

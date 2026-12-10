@@ -14,8 +14,8 @@ let
 
   homelabFolders = [
     "dropla"
+    "forgejo"
     "games"
-    "gitea"
     "media"
     "photos"
   ];

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/cooperspencer/gickup/refs/heads/main/gickup_spec.json
+source:
+  github:
+    # No user: every repo the token can see, including private, collaborator and org repos.
+    - token: GITHUB_TOKEN
+      filter:
+        excludearchived: true
+
+destination:
+  gitea:
+    - url: http://forgejo.dev.svc.cluster.local:3000
+      token_file: /token/forgejo
+      # No user: each repo goes to a Forgejo user or org with the same name as its GitHub owner.
+      createorg: true
+      # Leave mirror.enabled off. When it is on, gickup pushes the repos itself.
+      # When it is off, Forgejo creates pull mirrors and syncs them.
+      mirror:
+        mirrorinterval: 1h0m0s
+      visibility:
+        organizations: public
