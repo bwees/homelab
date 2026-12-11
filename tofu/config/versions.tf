@@ -27,7 +27,7 @@ terraform {
 
     infisical = {
       source  = "Infisical/infisical"
-      version = "0.20.31"
+      version = "0.20.32"
     }
 
     random = {
