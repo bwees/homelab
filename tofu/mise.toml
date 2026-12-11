@@ -1,5 +1,5 @@
 [tools]
-infisical = { version = "0.45.20", asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz" }
+infisical = { version = "0.45.21", asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz" }
 
 [env]
 INFISICAL_PROJECT_ID = "64b1a282-d18d-4ae3-adb2-d751677ec2a8"
