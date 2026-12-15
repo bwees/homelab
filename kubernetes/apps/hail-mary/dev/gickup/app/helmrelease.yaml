@@ -42,7 +42,7 @@ spec:
           main:
             image:
               repository: buddyspencer/gickup
-              tag: '0.10.47'
+              tag: '0.10.48'
             args: [/config/conf.yml]
             envFrom: *secrets
             resources:
