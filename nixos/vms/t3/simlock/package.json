@@ -1,0 +1,8 @@
+{
+  "name": "simlock-cli",
+  "private": true,
+  "description": "Pins the Simlock CLI for the T3 VM. Nix builds it from package-lock.json.",
+  "dependencies": {
+    "simlock": "0.11.0"
+  }
+}
