@@ -5,7 +5,6 @@ namespace: misc
 resources:
   - namespace.yaml
   - crosshatch/ks.yaml
-  - zulu-notifyd/ks.yaml
   - zulip-demo/ks.yaml
   - readme-stats/ks.yaml
   - alloc/ks.yaml

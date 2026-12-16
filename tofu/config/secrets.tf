@@ -34,7 +34,6 @@ module "infisical_secrets" {
     "/readme-stats",
     "/volsync/nas",
     "/zulip-demo",
-    "/zulu-notifyd",
   ]
 
   secrets = merge(
