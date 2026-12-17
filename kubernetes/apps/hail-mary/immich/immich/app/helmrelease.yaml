@@ -131,7 +131,8 @@ spec:
               kubernetes.io/hostname: xenonite
           containers:
             main:
-              image:
+              image: &mlImage
+                repository: ghcr.io/immich-app/immich-machine-learning
                 # renovate: datasource=docker depName=ghcr.io/immich-app/immich-machine-learning
                 tag: 'v3.4.3-rocm'
               env:
@@ -160,6 +161,11 @@ spec:
                 limits:
                   memory: 12Gi
                   gpu.bwees.dev/rocm: '1'
+          initContainers:
+            # MIGraphX does not create its cache directory, so an empty cache volume fails the start.
+            mkdir-migraphx:
+              image: *mlImage
+              command: [mkdir, -p, /cache/migraphx]
 
       service:
         main:
