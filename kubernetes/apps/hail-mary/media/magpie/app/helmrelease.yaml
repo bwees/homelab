@@ -46,21 +46,23 @@ spec:
         pod:
           nodeSelector:
             gpu.bwees.dev/present: 'true'
-        # The kubelet creates the per-node scratch subpath as root.
+        # The kubelet creates a missing subpath as root, so make the per-node
+        # scratch directory first as the agent user.
         initContainers:
-          scratch-owner:
+          scratch-dir:
             image: &agentImage
               repository: ghcr.io/bwees/magpie-agent
               tag: 'v0.12.1'
-            command: ['chown', '1000:1000', '/scratch']
+            command: ['mkdir', '-p', '/scratch-root/$(MAGPIE_AGENT_NAME)']
             env:
               MAGPIE_AGENT_NAME:
                 valueFrom:
                   fieldRef:
                     fieldPath: spec.nodeName
             securityContext:
-              runAsUser: 0
-              runAsNonRoot: false
+              runAsUser: 1000
+              runAsGroup: 1000
+              runAsNonRoot: true
         containers:
           main:
             image: *agentImage
@@ -140,7 +142,9 @@ spec:
             main:
               - path: /media
           agent:
-            scratch-owner: &agentScratch
+            scratch-dir:
+              - path: /scratch-root
+                subPath: magpie-scratch
+            main:
               - path: /scratch
                 subPathExpr: magpie-scratch/$(MAGPIE_AGENT_NAME)
-            main: *agentScratch

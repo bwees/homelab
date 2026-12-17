@@ -27,9 +27,9 @@ spec:
               - secretRef:
                   name: gatus-secret
             securityContext:
-              # gatus pings icmp:// endpoints — needs raw sockets
-              capabilities:
-                add: ['NET_RAW']
+              runAsUser: 1000
+              runAsGroup: 1000
+              runAsNonRoot: true
             resources:
               requests:
                 cpu: 25m
@@ -78,6 +78,15 @@ spec:
               KUBERNETES_SERVICE_HOST: ''
               KUBECONFIG: /kubeconfig/stepien
             resources: *sidecarResources
+
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        # Lets gatus send icmp:// pings without raw sockets.
+        sysctls:
+          - name: net.ipv4.ping_group_range
+            value: '0 2147483647'
 
     service:
       main:

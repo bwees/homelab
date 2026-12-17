@@ -6,6 +6,7 @@
 let
   homelabRoot = "/mnt/main/homelab";
   personalRoot = "/mnt/main/personal/bwees";
+  resticRoot = "/mnt/main/restic";
 
   # Every pod on hail-mary runs as 1000:1000, so the NAS owns homelab data as that id.
   homelabId = 1000;
@@ -31,9 +32,11 @@ in
   };
   users.users.bwees.extraGroups = [ "homelab" ];
 
-  systemd.tmpfiles.rules = map (dir: "d ${dir} 2775 ${homelabUser} ${homelabGroup} -") (
-    [ homelabRoot ] ++ map (folder: "${homelabRoot}/${folder}") homelabFolders
-  );
+  systemd.tmpfiles.rules =
+    map (dir: "d ${dir} 2775 ${homelabUser} ${homelabGroup} -") (
+      [ homelabRoot ] ++ map (folder: "${homelabRoot}/${folder}") homelabFolders
+    )
+    ++ [ "d ${resticRoot} 0755 ${homelabUser} ${homelabGroup} -" ];
 
   services.samba = {
     enable = true;

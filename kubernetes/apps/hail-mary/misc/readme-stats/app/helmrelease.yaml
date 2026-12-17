@@ -20,6 +20,10 @@ spec:
             envFrom:
               - secretRef:
                   name: readme-stats-secret
+            securityContext:
+              runAsUser: 1000
+              runAsGroup: 1000
+              runAsNonRoot: true
             resources:
               requests:
                 cpu: 10m
@@ -30,6 +34,13 @@ spec:
               liveness: &probes
                 enabled: true
               readiness: *probes
+
+    defaultPodOptions:
+      securityContext:
+        # The app listens on port 80.
+        sysctls:
+          - name: net.ipv4.ip_unprivileged_port_start
+            value: '0'
 
     service:
       main:
