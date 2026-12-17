@@ -13,6 +13,17 @@ resource "random_password" "volsync_futo_restic" {
   special = false
 }
 
+// bcrypt_hash stays the same across applies, so the htpasswd file does not change.
+resource "random_password" "restic_eridani_login" {
+  length  = 40
+  special = false
+}
+
+resource "random_password" "volsync_eridani_restic" {
+  length  = 32
+  special = false
+}
+
 // Every folder the clusters read from Infisical. Folders are named after the app that
 // consumes them, secret names describe the value, and each ExternalSecret maps them
 // onto whatever keys its app expects.
@@ -53,6 +64,9 @@ module "infisical_secrets" {
       "/pages-deployment" = {
         CLOUDFLARE_API_TOKEN = module.api_tokens.tokens["pages_deployment"]
       }
+      "/restic-eridani" = {
+        HTPASSWD = "volsync:${random_password.restic_eridani_login.bcrypt_hash}"
+      }
       "/tailscale-operator" = {
         CLIENT_ID     = module.tailscale.operator_client_id
         CLIENT_SECRET = module.tailscale.operator_client_secret
@@ -67,6 +81,11 @@ module "infisical_secrets" {
         REPOSITORY        = module.restic.repository
         ACCESS_KEY_ID     = module.restic.key_id
         SECRET_ACCESS_KEY = module.restic.application_key
+      }
+      "/volsync/eridani" = {
+        USERNAME        = "volsync"
+        PASSWORD        = random_password.restic_eridani_login.result
+        RESTIC_PASSWORD = random_password.volsync_eridani_restic.result
       }
       // API_KEY is the futo-backups standalone API key, entered by hand
       "/volsync/futo-backups" = {

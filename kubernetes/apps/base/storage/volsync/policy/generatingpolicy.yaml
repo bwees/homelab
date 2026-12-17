@@ -3,7 +3,10 @@
 #   backup.bwees.dev/enabled: 'false'  no backup
 #   backup.bwees.dev/enabled: 'true'   backup on another class, such as miroir-local
 #   backup.bwees.dev/<nas|b2>: 'false' skip one destination
-# The annotation backup.bwees.dev/uid sets the mover user and group (default 1000).
+# Annotations on a PVC:
+#   backup.bwees.dev/uid             mover user and group (default 1000)
+#   backup.bwees.dev/snapshot-class  VolumeSnapshotClass (default miroir)
+#   backup.bwees.dev/storage-class   class for the snapshot copy and the cache (default miroir-volsync-*)
 # The repository and resource names use the Flux Kustomization name, so they
 # match the names that components/volsync used before.
 apiVersion: policies.kyverno.io/v1
@@ -41,6 +44,12 @@ spec:
       expression: object.metadata.?labels[?'kustomize.toolkit.fluxcd.io/name'].orValue(object.metadata.name)
     - name: uid
       expression: int(object.metadata.?annotations[?'backup.bwees.dev/uid'].orValue('1000'))
+    - name: snapshotClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/snapshot-class'].orValue('miroir')
+    - name: sourceClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-src')
+    - name: cacheClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-cache')
   generate:
     - template:
         interpolate: cel
@@ -79,9 +88,9 @@ spec:
             restic:
               repository: (( variables.app ))-restic-nas
               copyMethod: Snapshot
-              volumeSnapshotClassName: miroir
-              storageClassName: miroir-volsync-src
-              cacheStorageClassName: miroir-volsync-cache
+              volumeSnapshotClassName: (( variables.snapshotClass ))
+              storageClassName: (( variables.sourceClass ))
+              cacheStorageClassName: (( variables.cacheClass ))
               cacheCapacity: 2Gi
               moverSecurityContext:
                 runAsUser: (( variables.uid ))
@@ -127,6 +136,12 @@ spec:
       expression: object.metadata.?labels[?'kustomize.toolkit.fluxcd.io/name'].orValue(object.metadata.name)
     - name: uid
       expression: int(object.metadata.?annotations[?'backup.bwees.dev/uid'].orValue('1000'))
+    - name: snapshotClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/snapshot-class'].orValue('miroir')
+    - name: sourceClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-src')
+    - name: cacheClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-cache')
   generate:
     - template:
         interpolate: cel
@@ -167,9 +182,9 @@ spec:
             restic:
               repository: (( variables.app ))-restic-b2
               copyMethod: Snapshot
-              volumeSnapshotClassName: miroir
-              storageClassName: miroir-volsync-src
-              cacheStorageClassName: miroir-volsync-cache
+              volumeSnapshotClassName: (( variables.snapshotClass ))
+              storageClassName: (( variables.sourceClass ))
+              cacheStorageClassName: (( variables.cacheClass ))
               cacheCapacity: 2Gi
               moverSecurityContext:
                 runAsUser: (( variables.uid ))

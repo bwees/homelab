@@ -1,0 +1,29 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: zfs-localpv
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: zfs-localpv
+      version: 2.11.2
+      sourceRef:
+        kind: HelmRepository
+        name: zfs-localpv
+  values:
+    analytics:
+      enabled: false
+    # The cluster already runs snapshot-controller and its CRDs.
+    crds:
+      csi:
+        volumeSnapshots:
+          enabled: false
+    zfsController:
+      snapshotController:
+        enabled: false
+    zfsNode:
+      nodeSelector:
+        kubernetes.io/hostname: astrophage
+    zfs:
+      bin: /run/current-system/sw/bin/zfs

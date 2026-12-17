@@ -60,6 +60,7 @@
 
       mount -t zfs main@restic-backup               /mnt/main
       mount -t zfs main/homelab@restic-backup       /mnt/main/homelab
+      mount -t zfs main/homelab/photos@restic-backup /mnt/main/homelab/photos
       mount -t zfs main/personal@restic-backup      /mnt/main/personal
       mount -t zfs main/personal/bwees@restic-backup /mnt/main/personal/bwees
       mount -t zfs main/restic@restic-backup        /mnt/main/restic

@@ -1,0 +1,57 @@
+---
+# Attaches the existing dataset main/homelab/photos. See ../personal/volume.yaml for the rules.
+apiVersion: zfs.openebs.io/v1
+kind: ZFSVolume
+metadata:
+  name: photos
+spec:
+  # A snapshot copy gets this value as its quota, so it must be larger than the data.
+  capacity: '2199023255552'
+  fsType: zfs
+  ownerNodeID: astrophage
+  poolName: main/homelab
+  volumeType: DATASET
+status:
+  state: Ready
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: photos
+spec:
+  capacity:
+    storage: 2Ti
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: zfs-homelab
+  claimRef:
+    namespace: storage
+    name: photos
+  csi:
+    driver: zfs.csi.openebs.io
+    fsType: zfs
+    volumeHandle: photos
+    volumeAttributes:
+      openebs.io/poolname: main/homelab
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [astrophage]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: photos
+  labels:
+    # Photos go to eridani only. eridani.yaml makes that backup.
+    backup.bwees.dev/enabled: 'false'
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: zfs-homelab
+  volumeName: photos
+  resources:
+    requests:
+      storage: 2Ti
