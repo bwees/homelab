@@ -19,8 +19,10 @@ spec:
   evaluation:
     generateExisting:
       enabled: true
+    # Kyverno 1.20 starts the sync watchers from expired resourceVersions, and they fail with 410.
+    # https://github.com/kyverno/kyverno/issues/18367
     synchronize:
-      enabled: true
+      enabled: false
   matchConstraints:
     resourceRules:
       - apiGroups: ['']
@@ -120,8 +122,9 @@ spec:
   evaluation:
     generateExisting:
       enabled: true
+    # See the comment in volsync-backups-nas.
     synchronize:
-      enabled: true
+      enabled: false
   matchConstraints:
     resourceRules:
       - apiGroups: ['']
