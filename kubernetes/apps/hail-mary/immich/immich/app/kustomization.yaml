@@ -6,7 +6,6 @@ resources:
   - helmrelease.yaml
   - database.yaml
   - pvc.yaml
-  - pv.yaml
 patches:
   # Immich needs the VectorChord (vchord) extension on top of the generic
   # postgres component's cluster.

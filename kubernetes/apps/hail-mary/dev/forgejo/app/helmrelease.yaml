@@ -138,7 +138,7 @@ spec:
         globalMounts:
           - path: /var/lib/gitea
       repositories:
-        existingClaim: forgejo-repositories
+        existingClaim: forgejo
         globalMounts:
           - path: /var/lib/gitea/git
       tmp:

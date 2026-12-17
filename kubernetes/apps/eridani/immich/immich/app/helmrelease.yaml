@@ -27,7 +27,7 @@ spec:
     immich:
       persistence:
         library:
-          existingClaim: immich-library
+          existingClaim: immich
 
     defaultPodOptions:
       securityContext:

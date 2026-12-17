@@ -1,12 +1,11 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: media-library
+  name: media
   namespace: media
 spec:
   accessModes: [ReadWriteMany]
-  storageClassName: ''
-  volumeName: nas-media-library
+  storageClassName: nas
   resources:
     requests:
       storage: 1Ti

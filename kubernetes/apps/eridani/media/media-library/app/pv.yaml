@@ -1,3 +1,5 @@
+# The share root has folders with capital letters and spaces, so a `nas` PVC name
+# cannot select it.
 apiVersion: v1
 kind: PersistentVolume
 metadata:

@@ -32,4 +32,6 @@ spec:
     namespace: flux-system
   dependsOn:
     - name: fenrir
+    - name: csi-driver-nfs-config
+      namespace: storage
   targetNamespace: gaming

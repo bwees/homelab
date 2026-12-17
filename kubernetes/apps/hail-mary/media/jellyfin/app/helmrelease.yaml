@@ -120,7 +120,7 @@ spec:
             subPath: attachments
 
       media:
-        existingClaim: media-library
+        existingClaim: media
         globalMounts:
           # Same paths Magpie sees, so it can match Jellyfin's items to its files.
           - path: /media/tv

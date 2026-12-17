@@ -108,7 +108,7 @@ spec:
         globalMounts:
           - path: /config
       media:
-        existingClaim: media-library
+        existingClaim: media
         globalMounts:
           - path: /downloads
             subPath: downloads

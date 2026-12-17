@@ -41,7 +41,7 @@ spec:
     immich:
       persistence:
         library:
-          existingClaim: immich-library
+          existingClaim: media
 
     defaultPodOptions:
       securityContext:
@@ -96,6 +96,11 @@ spec:
                 limits:
                   memory: 3Gi
                   gpu.bwees.dev/render: '1'
+      persistence:
+        data:
+          globalMounts:
+            - path: /data
+              subPath: immich-lib
       route:
         main:
           annotations:

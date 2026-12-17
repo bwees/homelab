@@ -134,7 +134,7 @@ spec:
             main:
               - path: /data
       media:
-        existingClaim: media-library
+        existingClaim: media
         advancedMounts:
           main:
             main:

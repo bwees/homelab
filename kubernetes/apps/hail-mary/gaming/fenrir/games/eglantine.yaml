@@ -33,7 +33,7 @@ spec:
             - { name: launcher, mountPath: /opt/fenrir }
             # Host /dev/input, so controllers Wolf creates mid-session appear here.
             - { name: input-devices, mountPath: /dev/input }
-            - { name: roms, mountPath: /games, readOnly: true }
+            - { name: roms, mountPath: /games, subPath: switch2, readOnly: true }
       volumes:
         - name: input-devices
           hostPath:
@@ -43,7 +43,6 @@ spec:
           configMap:
             name: fenrir-launcher
         - name: roms
-          nfs:
-            server: nas.bwees.dev
-            path: /games/switch2
+          persistentVolumeClaim:
+            claimName: games
             readOnly: true

@@ -13,6 +13,8 @@ spec:
   dependsOn:
     - name: miroir-config
       namespace: storage
+    - name: csi-driver-nfs-config
+      namespace: storage
     - name: volsync
       namespace: storage
     - name: infisical
