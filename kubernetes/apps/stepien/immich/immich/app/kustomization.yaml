@@ -21,7 +21,11 @@ patches:
         value:
           - name: vchord
             image:
-              reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18
+              reference: ghcr.io/tensorchord/vchord-scratch:pg18-v1.1.1
+            dynamic_library_path:
+              - /usr/lib/postgresql/18/lib
+            extension_control_path:
+              - /usr/share/postgresql/18/
       - op: add
         path: /spec/enableSuperuserAccess
         value: true
