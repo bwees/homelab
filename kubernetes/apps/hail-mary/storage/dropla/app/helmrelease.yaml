@@ -61,7 +61,7 @@ spec:
 
     persistence:
       data:
-        existingClaim: dropla-storage
+        existingClaim: dropla
         globalMounts:
           - path: /data/uploads
       config:

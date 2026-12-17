@@ -36,3 +36,6 @@ patches:
                   CLUSTER: hail-mary
                   MIROIR_DATA_REPLICAS: '"2"'
                   MIROIR_CONTROLLER_REPLICAS: '2'
+                  # astrophage exports /mnt/main/homelab as the NFSv4 root
+                  NAS_SERVER: nas.bwees.dev
+                  NAS_SHARE: /

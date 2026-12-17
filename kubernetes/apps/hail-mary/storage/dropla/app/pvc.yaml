@@ -1,12 +1,11 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: dropla-storage
+  name: dropla
   namespace: share
 spec:
   accessModes: [ReadWriteMany]
-  storageClassName: ''
-  volumeName: nas-dropla
+  storageClassName: nas
   resources:
     requests:
       storage: 100Gi

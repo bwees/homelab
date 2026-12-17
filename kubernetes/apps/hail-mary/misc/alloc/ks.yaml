@@ -17,13 +17,4 @@ spec:
       namespace: storage
     - name: infisical
       namespace: secrets
-  components:
-    - ../../../../../components/volsync
-    - ../../../../../components/volsync-futo
-  postBuild:
-    substitute:
-      APP: alloc
-      VOLSYNC_CLAIM: alloc-data
-      VOLSYNC_UID: '10001'
-      VOLSYNC_GID: '10001'
   targetNamespace: misc

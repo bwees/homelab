@@ -19,13 +19,4 @@ spec:
       namespace: storage
     - name: infisical
       namespace: secrets
-  components:
-    - ../../../../../components/volsync
-    - ../../../../../components/volsync-futo
-  postBuild:
-    substitute:
-      APP: home-assistant
-      VOLSYNC_CLAIM: home-assistant-config
-      VOLSYNC_UID: '568'
-      VOLSYNC_GID: '568'
   targetNamespace: smarthome

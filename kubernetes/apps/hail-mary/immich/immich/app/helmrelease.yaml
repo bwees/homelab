@@ -12,6 +12,11 @@ spec:
   chartRef:
     kind: OCIRepository
     name: immich
+  # The chart schema refers to an external URL, and helm-controller does not load it.
+  install:
+    disableSchemaValidation: true
+  upgrade:
+    disableSchemaValidation: true
   # The chart can't set this, and the 10 minute default marks the compile as a
   # failed rollout.
   postRenderers:
@@ -41,7 +46,7 @@ spec:
     immich:
       persistence:
         library:
-          existingClaim: immich-library
+          existingClaim: media
 
     defaultPodOptions:
       securityContext:
@@ -96,6 +101,11 @@ spec:
                 limits:
                   memory: 3Gi
                   gpu.bwees.dev/render: '1'
+      persistence:
+        data:
+          globalMounts:
+            - path: /data
+              subPath: immich-lib
       route:
         main:
           annotations:

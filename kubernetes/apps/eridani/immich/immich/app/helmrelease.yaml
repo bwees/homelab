@@ -10,6 +10,11 @@ spec:
   chartRef:
     kind: OCIRepository
     name: immich
+  # The chart schema refers to an external URL, and helm-controller does not load it.
+  install:
+    disableSchemaValidation: true
+  upgrade:
+    disableSchemaValidation: true
   values:
     valkey:
       enabled: true
@@ -27,7 +32,7 @@ spec:
     immich:
       persistence:
         library:
-          existingClaim: immich-library
+          existingClaim: immich
 
     defaultPodOptions:
       securityContext:

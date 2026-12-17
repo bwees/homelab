@@ -13,12 +13,11 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: forgejo-repositories
+  name: forgejo
   namespace: dev
 spec:
   accessModes: [ReadWriteMany]
-  storageClassName: ''
-  volumeName: nas-forgejo
+  storageClassName: nas
   resources:
     requests:
       storage: 100Gi

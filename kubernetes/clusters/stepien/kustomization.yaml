@@ -36,3 +36,5 @@ patches:
                   CLUSTER: stepien
                   MIROIR_DATA_REPLICAS: '"1"'
                   MIROIR_CONTROLLER_REPLICAS: '1'
+                  NAS_SERVER: 10.0.0.80
+                  NAS_SHARE: /volume1/immich

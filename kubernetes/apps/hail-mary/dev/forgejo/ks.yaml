@@ -13,15 +13,10 @@ spec:
   dependsOn:
     - name: miroir-config
       namespace: storage
+    - name: csi-driver-nfs-config
+      namespace: storage
     - name: volsync
       namespace: storage
     - name: infisical
       namespace: secrets
-  components:
-    - ../../../../../components/volsync
-    - ../../../../../components/volsync-futo
-  postBuild:
-    substitute:
-      APP: forgejo
-      VOLSYNC_CLAIM: forgejo-data
   targetNamespace: dev

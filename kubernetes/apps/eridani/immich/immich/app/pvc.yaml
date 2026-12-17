@@ -2,11 +2,10 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: immich-library
+  name: immich
 spec:
   accessModes: [ReadWriteMany]
-  storageClassName: ''
-  volumeName: immich-library
+  storageClassName: nas
   resources:
     requests:
       storage: 1Ti

@@ -17,10 +17,4 @@ spec:
       namespace: storage
     - name: infisical
       namespace: secrets
-  components:
-    - ../../../../../components/volsync
-  postBuild:
-    substitute:
-      APP: photoframe
-      VOLSYNC_CLAIM: photoframe-data
   targetNamespace: misc

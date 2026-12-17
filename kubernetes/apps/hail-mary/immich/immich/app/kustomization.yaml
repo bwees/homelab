@@ -6,7 +6,6 @@ resources:
   - helmrelease.yaml
   - database.yaml
   - pvc.yaml
-  - pv.yaml
 patches:
   # Immich needs the VectorChord (vchord) extension on top of the generic
   # postgres component's cluster.
@@ -30,6 +29,3 @@ patches:
       - op: add
         path: /spec/enableSuperuserAccess
         value: true
-      - op: replace
-        path: /spec/storage/storageClass
-        value: miroir

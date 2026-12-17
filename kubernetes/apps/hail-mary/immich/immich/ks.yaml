@@ -18,6 +18,8 @@ spec:
       namespace: operators
     - name: miroir-config
       namespace: storage
+    - name: csi-driver-nfs-config
+      namespace: storage
     - name: gpu-device-plugin
       namespace: operators
     - name: tailscale-operator
