@@ -1,0 +1,19 @@
+# The Synology maps every NFS user to one owner, so the pod UID does not matter.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: restic-backups
+spec:
+  capacity:
+    storage: 2Ti
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ''
+  mountOptions:
+    - nfsvers=4.1
+    - nolock
+    # A soft mount can time out halfway through a write and leave a broken pack in the repository.
+    - hard
+  nfs:
+    server: 10.0.1.4
+    path: /volume1/Brandon/backups

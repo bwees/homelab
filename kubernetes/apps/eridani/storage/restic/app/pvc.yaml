@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: restic-backups
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: ''
+  volumeName: restic-backups
+  resources:
+    requests:
+      storage: 2Ti
