@@ -36,3 +36,5 @@ patches:
                   CLUSTER: eridani
                   MIROIR_DATA_REPLICAS: '"1"'
                   MIROIR_CONTROLLER_REPLICAS: '1'
+                  NAS_SERVER: 10.0.1.4
+                  NAS_SHARE: /volume1/Media
