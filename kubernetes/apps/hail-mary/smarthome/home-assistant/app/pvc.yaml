@@ -3,6 +3,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: home-assistant-config
   namespace: smarthome
+  annotations:
+    backup.bwees.dev/uid: '568'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir

@@ -3,6 +3,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: gatus-data
   namespace: monitoring
+  labels:
+    # Uptime history only.
+    backup.bwees.dev/enabled: 'false'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir

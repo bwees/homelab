@@ -18,11 +18,4 @@ spec:
     - name: infisical
       namespace: secrets
     - name: tailscale
-  components:
-    - ../../../../../components/volsync
-    - ../../../../../components/volsync-futo
-  postBuild:
-    substitute:
-      APP: prowlarr
-      VOLSYNC_CLAIM: prowlarr-config
   targetNamespace: media

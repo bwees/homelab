@@ -15,6 +15,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: qbittorrent-tailscale-state
   namespace: media
+  labels:
+    # The sidecar logs in again with its auth key.
+    backup.bwees.dev/enabled: 'false'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir

@@ -17,12 +17,4 @@ spec:
       namespace: storage
     - name: infisical
       namespace: secrets
-  components:
-    - ../../../../../components/volsync
-  postBuild:
-    substitute:
-      APP: futo-backups
-      VOLSYNC_CLAIM: futo-backups-data
-      VOLSYNC_UID: '568'
-      VOLSYNC_GID: '568'
   targetNamespace: storage

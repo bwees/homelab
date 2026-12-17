@@ -20,10 +20,4 @@ spec:
     - name: media-library
     - name: gpu-device-plugin
       namespace: operators
-  components:
-    - ../../../../../components/volsync
-  postBuild:
-    substitute:
-      APP: jellyfin
-      VOLSYNC_CLAIM: jellyfin-config
   targetNamespace: media

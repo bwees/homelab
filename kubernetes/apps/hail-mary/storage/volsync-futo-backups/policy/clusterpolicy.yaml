@@ -1,0 +1,98 @@
+---
+# The FUTO destination for the volsync-backups policy. It uses the same labels,
+# plus backup.bwees.dev/futo: 'false' to skip this destination.
+# volsync-futo-backups makes the repository and the `<app>-futo` Secret.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: volsync-backups-futo
+spec:
+  webhookConfiguration:
+    failurePolicy: Ignore
+  rules:
+    - name: futo-source
+      match:
+        any:
+          - resources:
+              kinds: [PersistentVolumeClaim]
+      context:
+        - name: app
+          variable:
+            jmesPath: request.object.metadata.labels."kustomize.toolkit.fluxcd.io/name" || request.object.metadata.name
+        - name: storageClass
+          variable:
+            jmesPath: request.object.spec.storageClassName
+            default: ''
+        - name: enabled
+          variable:
+            jmesPath: request.object.metadata.labels."backup.bwees.dev/enabled"
+            default: ''
+        - name: managedBy
+          variable:
+            jmesPath: request.object.metadata.labels."app.kubernetes.io/managed-by"
+            default: ''
+        - name: skipFuto
+          variable:
+            jmesPath: request.object.metadata.labels."backup.bwees.dev/futo"
+            default: ''
+        - name: game
+          variable:
+            jmesPath: request.object.metadata.labels."direwolf/app"
+            default: ''
+        - name: uid
+          variable:
+            jmesPath: to_number(request.object.metadata.annotations."backup.bwees.dev/uid" || '1000')
+      preconditions:
+        all:
+          - key: '{{ enabled }}'
+            operator: NotEquals
+            value: 'false'
+          - key: '{{ skipFuto }}'
+            operator: NotEquals
+            value: 'false'
+          - key: '{{ managedBy }}'
+            operator: NotEquals
+            value: cdi-controller
+        any:
+          - key: '{{ storageClass }}'
+            operator: Equals
+            value: miroir
+          - key: '{{ enabled }}'
+            operator: Equals
+            value: 'true'
+          - key: '{{ game }}'
+            operator: AnyNotIn
+            value: ['', steam]
+      generate:
+        generateExisting: true
+        synchronize: true
+        apiVersion: volsync.backube/v1alpha1
+        kind: ReplicationSource
+        name: '{{ app }}-futo'
+        namespace: '{{ request.object.metadata.namespace }}'
+        data:
+          metadata:
+            annotations:
+              backups.futo.tech/enabled: 'true'
+          spec:
+            sourcePVC: '{{ request.object.metadata.name }}'
+            trigger:
+              schedule: 0 5 * * *
+            restic:
+              repository: '{{ app }}-futo'
+              copyMethod: Snapshot
+              volumeSnapshotClassName: miroir
+              storageClassName: miroir-volsync-src
+              cacheStorageClassName: miroir-volsync-cache
+              cacheCapacity: 2Gi
+              moverSecurityContext:
+                runAsUser: '{{ uid }}'
+                runAsGroup: '{{ uid }}'
+                fsGroup: '{{ uid }}'
+              # FUTO meters transfer and prune rewrites packs.
+              pruneIntervalDays: 14
+              retain:
+                daily: 7
+                weekly: 2
+                monthly: 2
+                yearly: 1
