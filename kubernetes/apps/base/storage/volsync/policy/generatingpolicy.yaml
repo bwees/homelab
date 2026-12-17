@@ -7,6 +7,8 @@
 #   backup.bwees.dev/uid             mover user and group (default 1000)
 #   backup.bwees.dev/snapshot-class  VolumeSnapshotClass (default miroir)
 #   backup.bwees.dev/storage-class   class for the snapshot copy and the cache (default miroir-volsync-*)
+#   backup.bwees.dev/exclude-caches  'true' skips folders that hold a CACHEDIR.TAG file
+#   backup.bwees.dev/fs-group-change-policy  mover fsGroupChangePolicy (default Always)
 # The repository and resource names use the Flux Kustomization name, so they
 # match the names that components/volsync used before.
 apiVersion: policies.kyverno.io/v1
@@ -50,6 +52,10 @@ spec:
       expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-src')
     - name: cacheClass
       expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-cache')
+    - name: excludeCaches
+      expression: object.metadata.?annotations[?'backup.bwees.dev/exclude-caches'].orValue('false') == 'true'
+    - name: fsGroupChangePolicy
+      expression: object.metadata.?annotations[?'backup.bwees.dev/fs-group-change-policy'].orValue('Always')
   generate:
     - template:
         interpolate: cel
@@ -92,10 +98,13 @@ spec:
               storageClassName: (( variables.sourceClass ))
               cacheStorageClassName: (( variables.cacheClass ))
               cacheCapacity: 2Gi
+              exclude:
+                caches: (( variables.excludeCaches ))
               moverSecurityContext:
                 runAsUser: (( variables.uid ))
                 runAsGroup: (( variables.uid ))
                 fsGroup: (( variables.uid ))
+                fsGroupChangePolicy: (( variables.fsGroupChangePolicy ))
               pruneIntervalDays: 7
               retain:
                 daily: 7
@@ -142,6 +151,10 @@ spec:
       expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-src')
     - name: cacheClass
       expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-cache')
+    - name: excludeCaches
+      expression: object.metadata.?annotations[?'backup.bwees.dev/exclude-caches'].orValue('false') == 'true'
+    - name: fsGroupChangePolicy
+      expression: object.metadata.?annotations[?'backup.bwees.dev/fs-group-change-policy'].orValue('Always')
   generate:
     - template:
         interpolate: cel
@@ -186,10 +199,13 @@ spec:
               storageClassName: (( variables.sourceClass ))
               cacheStorageClassName: (( variables.cacheClass ))
               cacheCapacity: 2Gi
+              exclude:
+                caches: (( variables.excludeCaches ))
               moverSecurityContext:
                 runAsUser: (( variables.uid ))
                 runAsGroup: (( variables.uid ))
                 fsGroup: (( variables.uid ))
+                fsGroupChangePolicy: (( variables.fsGroupChangePolicy ))
               pruneIntervalDays: 7
               retain:
                 daily: 7
