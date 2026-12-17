@@ -1,12 +1,18 @@
 ---
 # Attaches the existing dataset main/personal/bwees. Backups use snapshots of it, so no pod mounts it.
-# Do not add the zfs.openebs.io/finalizer finalizer: with it, a delete of this object destroys the dataset.
+#
+# WARNING: if this object has the zfs.openebs.io/finalizer finalizer, a delete destroys the dataset.
+# The driver adds that finalizer when it first sees this object, so remove it by hand after the
+# first apply. The keep-dataset finalizer makes the driver refuse to destroy the dataset in all cases.
+#
 # Do not set shared: "yes": without it, the driver refuses to mount a dataset that the host has
 # mounted, instead of moving the host mountpoint.
 apiVersion: zfs.openebs.io/v1
 kind: ZFSVolume
 metadata:
   name: bwees
+  finalizers:
+    - bwees.dev/keep-dataset
 spec:
   # A snapshot copy gets this value as its quota, so it must be larger than the data.
   capacity: '1099511627776'
@@ -14,8 +20,6 @@ spec:
   ownerNodeID: astrophage
   poolName: main/personal
   volumeType: DATASET
-status:
-  state: Ready
 ---
 apiVersion: v1
 kind: PersistentVolume
