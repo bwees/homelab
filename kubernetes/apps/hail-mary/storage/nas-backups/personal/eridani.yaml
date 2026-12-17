@@ -1,0 +1,47 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: personal-restic-eridani
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: infisical
+  target:
+    name: personal-restic-eridani
+    creationPolicy: Owner
+    template:
+      engineVersion: v2
+      data:
+        RESTIC_REPOSITORY: 'rest:https://{{ .USERNAME }}:{{ .PASSWORD }}@restic.home.bwees.dev/${CLUSTER}/personal'
+        RESTIC_PASSWORD: '{{ .RESTIC_PASSWORD }}'
+  dataFrom:
+    - find:
+        path: /volsync/eridani
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: personal-eridani
+spec:
+  sourcePVC: personal
+  trigger:
+    schedule: 0 4 * * *
+  restic:
+    repository: personal-restic-eridani
+    copyMethod: Snapshot
+    volumeSnapshotClassName: zfs
+    storageClassName: zfs-personal
+    cacheStorageClassName: zfs-personal
+    cacheCapacity: 2Gi
+    moverSecurityContext:
+      runAsUser: 3000
+      runAsGroup: 3000
+      fsGroup: 3000
+    pruneIntervalDays: 7
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 2
+      yearly: 1

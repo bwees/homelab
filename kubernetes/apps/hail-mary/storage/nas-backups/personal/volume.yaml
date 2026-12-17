@@ -1,0 +1,65 @@
+---
+# Attaches the existing dataset main/personal/bwees. Backups use snapshots of it, so no pod mounts it.
+# Do not add the zfs.openebs.io/finalizer finalizer: with it, a delete of this object destroys the dataset.
+# Do not set shared: "yes": without it, the driver refuses to mount a dataset that the host has
+# mounted, instead of moving the host mountpoint.
+apiVersion: zfs.openebs.io/v1
+kind: ZFSVolume
+metadata:
+  name: bwees
+spec:
+  # A snapshot copy gets this value as its quota, so it must be larger than the data.
+  capacity: '1099511627776'
+  fsType: zfs
+  ownerNodeID: astrophage
+  poolName: main/personal
+  volumeType: DATASET
+status:
+  state: Ready
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: personal
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: zfs-personal
+  claimRef:
+    namespace: storage
+    name: personal
+  csi:
+    driver: zfs.csi.openebs.io
+    fsType: zfs
+    volumeHandle: bwees
+    volumeAttributes:
+      openebs.io/poolname: main/personal
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [astrophage]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: personal
+  labels:
+    backup.bwees.dev/enabled: 'true'
+    # This data is on the NAS, so a NAS backup of it has no value. eridani.yaml is the off-site copy.
+    backup.bwees.dev/nas: 'false'
+  annotations:
+    backup.bwees.dev/uid: '3000'
+    backup.bwees.dev/snapshot-class: zfs
+    backup.bwees.dev/storage-class: zfs-personal
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: zfs-personal
+  volumeName: personal
+  resources:
+    requests:
+      storage: 1Ti

@@ -1,0 +1,47 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: photos-restic-eridani
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: infisical
+  target:
+    name: photos-restic-eridani
+    creationPolicy: Owner
+    template:
+      engineVersion: v2
+      data:
+        RESTIC_REPOSITORY: 'rest:https://{{ .USERNAME }}:{{ .PASSWORD }}@restic.home.bwees.dev/${CLUSTER}/photos'
+        RESTIC_PASSWORD: '{{ .RESTIC_PASSWORD }}'
+  dataFrom:
+    - find:
+        path: /volsync/eridani
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: photos-eridani
+spec:
+  sourcePVC: photos
+  trigger:
+    schedule: 30 4 * * *
+  restic:
+    repository: photos-restic-eridani
+    copyMethod: Snapshot
+    volumeSnapshotClassName: zfs
+    storageClassName: zfs-homelab
+    cacheStorageClassName: zfs-homelab
+    cacheCapacity: 2Gi
+    moverSecurityContext:
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+    pruneIntervalDays: 7
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 2
+      yearly: 1
