@@ -3,4 +3,4 @@ kind: Kustomization
 
 resources:
   - rbac.yaml
-  - clusterpolicy.yaml
+  - generatingpolicy.yaml

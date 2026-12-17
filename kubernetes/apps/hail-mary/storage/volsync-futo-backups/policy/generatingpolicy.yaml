@@ -1,0 +1,70 @@
+---
+# The FUTO destination for the volsync-backups policies. It uses the same labels,
+# plus backup.bwees.dev/futo: 'false' to skip this destination.
+# volsync-futo-backups makes the repository and the `<app>-futo` Secret.
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  name: volsync-backups-futo
+spec:
+  evaluation:
+    generateExisting:
+      enabled: true
+    synchronize:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ['']
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [persistentvolumeclaims]
+  matchConditions:
+    - name: not-disabled
+      expression: object.metadata.?labels[?'backup.bwees.dev/enabled'].orValue('') != 'false'
+    - name: destination-not-disabled
+      expression: object.metadata.?labels[?'backup.bwees.dev/futo'].orValue('') != 'false'
+    - name: not-vm-disk-or-database
+      expression: "!(object.metadata.?labels[?'app.kubernetes.io/managed-by'].orValue('') in ['cdi-controller', 'cloudnative-pg'])"
+    - name: opt-in
+      expression: >-
+        object.?spec.?storageClassName.orValue('') == 'miroir' ||
+        object.metadata.?labels[?'backup.bwees.dev/enabled'].orValue('') == 'true' ||
+        !(object.metadata.?labels[?'direwolf/app'].orValue('') in ['', 'steam'])
+  variables:
+    - name: app
+      expression: object.metadata.?labels[?'kustomize.toolkit.fluxcd.io/name'].orValue(object.metadata.name)
+    - name: uid
+      expression: int(object.metadata.?annotations[?'backup.bwees.dev/uid'].orValue('1000'))
+  generate:
+    - template:
+        interpolate: cel
+        value: |
+          apiVersion: volsync.backube/v1alpha1
+          kind: ReplicationSource
+          metadata:
+            name: (( variables.app ))-futo
+            namespace: (( object.metadata.namespace ))
+            annotations:
+              backups.futo.tech/enabled: 'true'
+          spec:
+            sourcePVC: (( object.metadata.name ))
+            trigger:
+              schedule: 0 5 * * *
+            restic:
+              repository: (( variables.app ))-futo
+              copyMethod: Snapshot
+              volumeSnapshotClassName: miroir
+              storageClassName: miroir-volsync-src
+              cacheStorageClassName: miroir-volsync-cache
+              cacheCapacity: 2Gi
+              moverSecurityContext:
+                runAsUser: (( variables.uid ))
+                runAsGroup: (( variables.uid ))
+                fsGroup: (( variables.uid ))
+              # FUTO meters transfer and prune rewrites packs.
+              pruneIntervalDays: 14
+              retain:
+                daily: 7
+                weekly: 2
+                monthly: 2
+                yearly: 1
