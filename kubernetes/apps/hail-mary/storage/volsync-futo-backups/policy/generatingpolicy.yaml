@@ -41,6 +41,10 @@ spec:
       expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-src')
     - name: cacheClass
       expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-cache')
+    - name: excludeCaches
+      expression: object.metadata.?annotations[?'backup.bwees.dev/exclude-caches'].orValue('false') == 'true'
+    - name: fsGroupChangePolicy
+      expression: object.metadata.?annotations[?'backup.bwees.dev/fs-group-change-policy'].orValue('Always')
   generate:
     - template:
         interpolate: cel
@@ -63,10 +67,13 @@ spec:
               storageClassName: (( variables.sourceClass ))
               cacheStorageClassName: (( variables.cacheClass ))
               cacheCapacity: 2Gi
+              exclude:
+                caches: (( variables.excludeCaches ))
               moverSecurityContext:
                 runAsUser: (( variables.uid ))
                 runAsGroup: (( variables.uid ))
                 fsGroup: (( variables.uid ))
+                fsGroupChangePolicy: (( variables.fsGroupChangePolicy ))
               # FUTO meters transfer and prune rewrites packs.
               pruneIntervalDays: 14
               retain:

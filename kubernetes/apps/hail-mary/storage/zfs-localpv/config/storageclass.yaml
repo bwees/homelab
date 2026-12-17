@@ -14,3 +14,18 @@ allowedTopologies:
   - matchLabelExpressions:
       - key: kubernetes.io/hostname
         values: [astrophage]
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: zfs-main
+provisioner: zfs.csi.openebs.io
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer
+parameters:
+  poolname: main
+  fstype: zfs
+allowedTopologies:
+  - matchLabelExpressions:
+      - key: kubernetes.io/hostname
+        values: [astrophage]

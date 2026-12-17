@@ -1,0 +1,65 @@
+---
+# Attaches the existing dataset main/homelab. See ../personal/volume.yaml for the finalizer warning.
+apiVersion: zfs.openebs.io/v1
+kind: ZFSVolume
+metadata:
+  name: homelab
+  finalizers:
+    - bwees.dev/keep-dataset
+spec:
+  # A snapshot copy gets this value as its quota, so it must be larger than the data.
+  capacity: '4398046511104'
+  fsType: zfs
+  ownerNodeID: astrophage
+  poolName: main
+  volumeType: DATASET
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: homelab
+spec:
+  capacity:
+    storage: 4Ti
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: zfs-main
+  claimRef:
+    namespace: storage
+    name: homelab
+  csi:
+    driver: zfs.csi.openebs.io
+    fsType: zfs
+    volumeHandle: homelab
+    volumeAttributes:
+      openebs.io/poolname: main
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [astrophage]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: homelab
+  labels:
+    backup.bwees.dev/enabled: 'true'
+    # This data is on the NAS, so a NAS backup of it has no value.
+    backup.bwees.dev/nas: 'false'
+  annotations:
+    backup.bwees.dev/snapshot-class: zfs
+    backup.bwees.dev/storage-class: zfs-main
+    # astrophage puts CACHEDIR.TAG in media/movies, media/tv and media/downloads.
+    backup.bwees.dev/exclude-caches: 'true'
+    # The dataset root already has the mover group, so kubelet does not need to walk every file.
+    backup.bwees.dev/fs-group-change-policy: OnRootMismatch
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: zfs-main
+  volumeName: homelab
+  resources:
+    requests:
+      storage: 4Ti
