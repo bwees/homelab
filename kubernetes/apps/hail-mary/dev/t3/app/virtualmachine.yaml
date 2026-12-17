@@ -15,7 +15,7 @@ spec:
           registry:
             url: docker://ghcr.io/bwees/nixos-vm-base:latest
         storage:
-          storageClassName: miroir
+          storageClassName: miroir-local
           accessModes:
             - ReadWriteOnce
           volumeMode: Filesystem
