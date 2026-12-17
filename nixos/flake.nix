@@ -12,6 +12,10 @@
       url = "github:nlewo/comin/v0.14.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    opnix = {
+      url = "github:brizzbuzz/opnix/v0.12.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     agents = {
       url = "github:bwees/skills-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
