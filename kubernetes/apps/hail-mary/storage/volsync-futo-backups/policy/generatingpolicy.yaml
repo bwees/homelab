@@ -35,6 +35,12 @@ spec:
       expression: object.metadata.?labels[?'kustomize.toolkit.fluxcd.io/name'].orValue(object.metadata.name)
     - name: uid
       expression: int(object.metadata.?annotations[?'backup.bwees.dev/uid'].orValue('1000'))
+    - name: snapshotClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/snapshot-class'].orValue('miroir')
+    - name: sourceClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-src')
+    - name: cacheClass
+      expression: object.metadata.?annotations[?'backup.bwees.dev/storage-class'].orValue('miroir-volsync-cache')
   generate:
     - template:
         interpolate: cel
@@ -53,9 +59,9 @@ spec:
             restic:
               repository: (( variables.app ))-futo
               copyMethod: Snapshot
-              volumeSnapshotClassName: miroir
-              storageClassName: miroir-volsync-src
-              cacheStorageClassName: miroir-volsync-cache
+              volumeSnapshotClassName: (( variables.snapshotClass ))
+              storageClassName: (( variables.sourceClass ))
+              cacheStorageClassName: (( variables.cacheClass ))
               cacheCapacity: 2Gi
               moverSecurityContext:
                 runAsUser: (( variables.uid ))
