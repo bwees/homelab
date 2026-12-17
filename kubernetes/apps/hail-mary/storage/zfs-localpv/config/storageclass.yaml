@@ -1,5 +1,5 @@
 ---
-# A clone must be in the same parent dataset as its snapshot, so each parent gets a class.
+# A clone must be in the same parent dataset as its snapshot, so each parent needs its own class.
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
@@ -9,21 +9,6 @@ reclaimPolicy: Delete
 volumeBindingMode: WaitForFirstConsumer
 parameters:
   poolname: main/personal
-  fstype: zfs
-allowedTopologies:
-  - matchLabelExpressions:
-      - key: kubernetes.io/hostname
-        values: [astrophage]
----
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: zfs-homelab
-provisioner: zfs.csi.openebs.io
-reclaimPolicy: Delete
-volumeBindingMode: WaitForFirstConsumer
-parameters:
-  poolname: main/homelab
   fstype: zfs
 allowedTopologies:
   - matchLabelExpressions:
