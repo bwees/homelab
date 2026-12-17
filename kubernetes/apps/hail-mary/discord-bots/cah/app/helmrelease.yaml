@@ -18,12 +18,21 @@ spec:
             envFrom:
               - secretRef:
                   name: cah-secret
+            securityContext:
+              runAsUser: 1000
+              runAsGroup: 1000
+              runAsNonRoot: true
             resources:
               requests:
                 cpu: 25m
                 memory: 64Mi
               limits:
                 memory: 256Mi
+
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
 
     persistence:
       cards:

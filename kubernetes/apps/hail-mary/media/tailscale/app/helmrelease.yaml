@@ -23,12 +23,21 @@ spec:
               TS_STATE_DIR: /var/lib/tailscale
               TS_KUBE_SECRET: ''
               TS_ACCEPT_DNS: 'false'
+            securityContext:
+              runAsUser: 1000
+              runAsGroup: 1000
+              runAsNonRoot: true
             resources:
               requests:
                 cpu: 25m
                 memory: 64Mi
               limits:
                 memory: 256Mi
+
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
 
     service:
       main:

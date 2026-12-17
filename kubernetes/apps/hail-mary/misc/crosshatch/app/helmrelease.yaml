@@ -15,6 +15,10 @@ spec:
             image:
               repository: ghcr.io/bwees/crosshatch
               tag: 'v0.6.0'
+            securityContext:
+              runAsUser: 1000
+              runAsGroup: 1000
+              runAsNonRoot: true
             resources:
               requests:
                 cpu: 50m
@@ -25,6 +29,11 @@ spec:
               liveness: &probes
                 enabled: true
               readiness: *probes
+
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
 
     service:
       main:

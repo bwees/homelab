@@ -17,6 +17,10 @@ spec:
               tag: '0.71.4'
             env:
               PLAYWRIGHT_DRIVER_URL: ws://localhost:3000
+            securityContext:
+              runAsUser: 1000
+              runAsGroup: 1000
+              runAsNonRoot: true
             resources:
               requests:
                 cpu: 50m
@@ -46,6 +50,11 @@ spec:
                 memory: 256Mi
               limits:
                 memory: 1Gi
+
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
 
     service:
       main:
