@@ -8,3 +8,4 @@ resources:
   - dropla/ks.yaml
   - futo-backups/ks.yaml
   - volsync-futo-backups/ks.yaml
+  - zfs-localpv/ks.yaml
