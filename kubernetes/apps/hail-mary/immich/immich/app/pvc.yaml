@@ -1,13 +1,12 @@
 ---
-# Regenerable ML model cache — miroir PVC, intentionally NOT backed up
-# (no components/volsync). Safe to delete; immich re-downloads models.
+# Model cache only. Not backed up: immich downloads the models again.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: immich-ml-cache
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: miroir
+  storageClassName: miroir-local
   resources:
     requests:
       storage: 8Gi

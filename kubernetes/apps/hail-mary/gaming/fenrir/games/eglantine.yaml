@@ -11,7 +11,7 @@ spec:
   volumeClaimTemplate:
     spec:
       accessModes: [ReadWriteOnce]
-      storageClassName: miroir-games
+      storageClassName: miroir-local
       resources:
         requests:
           storage: 20Gi
