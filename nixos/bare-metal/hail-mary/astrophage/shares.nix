@@ -36,7 +36,10 @@ in
     map (dir: "d ${dir} 2775 ${homelabUser} ${homelabGroup} -") (
       [ homelabRoot ] ++ map (folder: "${homelabRoot}/${folder}") homelabFolders
     )
-    ++ [ "d ${resticRoot} 0755 ${homelabUser} ${homelabGroup} -" ];
+    ++ [ "d ${resticRoot} 0755 ${homelabUser} ${homelabGroup} -" ]
+    # The personal backup runs with group users and skips the ownership walk only when the
+    # root has that group, group rwx and setgid.
+    ++ [ "z ${personalRoot} 2775 bwees users -" ];
 
   services.samba = {
     enable = true;
