@@ -87,7 +87,7 @@ spec:
               TZ: America/Chicago
             image:
               # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
-              tag: 'v3.4.3'
+              tag: 'v4.0.0'
 
     server:
       controllers:
@@ -134,7 +134,7 @@ spec:
               image: &mlImage
                 repository: ghcr.io/immich-app/immich-machine-learning
                 # renovate: datasource=docker depName=ghcr.io/immich-app/immich-machine-learning
-                tag: 'v3.4.3-rocm'
+                tag: 'v4.0.0-rocm'
               env:
                 GUNICORN_CMD_ARGS: '--no-control-socket'
                 # Without this, MIGraphX recompiles every model on every start.
