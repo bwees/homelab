@@ -37,8 +37,9 @@ spec:
     cacheCapacity: 2Gi
     moverSecurityContext:
       runAsUser: 3000
-      runAsGroup: 3000
-      fsGroup: 3000
+      runAsGroup: 100
+      fsGroup: 100
+      fsGroupChangePolicy: OnRootMismatch
     pruneIntervalDays: 7
     retain:
       daily: 7
