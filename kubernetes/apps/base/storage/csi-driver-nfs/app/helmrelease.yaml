@@ -14,4 +14,6 @@ spec:
         name: csi-driver-nfs
   values:
     feature:
-      fsGroupPolicy: ${NFS_FS_GROUP_POLICY:=File}
+      # The NAS controls file owners and modes. With File, a pod with fsGroup can make the kubelet
+      # change the group and mode of every file on the share.
+      fsGroupPolicy: None
