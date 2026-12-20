@@ -20,7 +20,7 @@ in
   services.sanoid = {
     enable = true;
     datasets = {
-      "main/personal" = {
+      "main/personal/bwees" = {
         autosnap = true;
         autoprune = true;
 
