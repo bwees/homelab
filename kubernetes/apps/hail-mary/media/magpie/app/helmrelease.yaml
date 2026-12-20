@@ -52,7 +52,7 @@ spec:
           scratch-dir:
             image: &agentImage
               repository: ghcr.io/bwees/magpie-agent
-              tag: 'v0.12.1'
+              tag: 'v0.13.0'
             command: ['mkdir', '-p', '/scratch-root/$(MAGPIE_AGENT_NAME)']
             env:
               MAGPIE_AGENT_NAME:
