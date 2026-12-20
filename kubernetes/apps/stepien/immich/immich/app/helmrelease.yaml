@@ -83,6 +83,7 @@ spec:
     server:
       controllers:
         main:
+          strategy: Recreate
           containers:
             main:
               resources:
@@ -92,6 +93,10 @@ spec:
                 limits:
                   memory: 3Gi
                   gpu.bwees.dev/render: '1'
+      persistence:
+        cache:
+          type: persistentVolumeClaim
+          existingClaim: immich-server-cache
       route:
         main:
           annotations:
