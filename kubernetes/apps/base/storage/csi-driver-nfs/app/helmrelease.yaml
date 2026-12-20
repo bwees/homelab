@@ -12,3 +12,6 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: csi-driver-nfs
+  values:
+    feature:
+      fsGroupPolicy: ${NFS_FS_GROUP_POLICY:=File}

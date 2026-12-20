@@ -35,7 +35,10 @@ patches:
         value: 1
       - op: replace
         path: /spec/storage/size
-        value: 10Gi
+        value: 20Gi
+      - op: replace
+        path: /spec/resources/limits/memory
+        value: 2Gi
       - op: add
         path: /spec/probes
         value:
