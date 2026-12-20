@@ -7,4 +7,3 @@ resources:
   - cloudnative-pg/ks.yaml
   - metrics-server/ks.yaml
   - reloader/ks.yaml
-  - kyverno/ks.yaml

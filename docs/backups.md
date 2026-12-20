@@ -18,8 +18,8 @@ The `nas`, `b2`, and `eridani` repositories are at `<destination>/<cluster>/<app
 
 | Class                      | Copies                                                | Backed up                     |
 | -------------------------- | ----------------------------------------------------- | ----------------------------- |
-| `miroir`                   | 2 on hail-mary (on 2 nodes), 1 on eridani and stepien | Yes, by default               |
-| `miroir-local`             | 1                                                     | No, with two exceptions below |
+| `miroir`                   | 2 on hail-mary (on 2 nodes), 1 on eridani and stepien | Only with a backup component  |
+| `miroir-local`             | 1                                                     | No VolSync backup             |
 | `nas`                      | 1 directory on the cluster's NAS share                | No, by volsync. See below.    |
 | `zfs-main`, `zfs-personal` | The astrophage ZFS mirror                             | Yes. These exist for backups. |
 
@@ -34,7 +34,8 @@ Each cluster has its own NAS:
 | Data                                                 | Live copies            | nas                         | b2  | futo | eridani | Immich              |
 | ---------------------------------------------------- | ---------------------- | --------------------------- | --- | ---- | ------- | ------------------- |
 | hail-mary app volumes (`miroir`)                     | 2 miroir replicas      | Yes                         | Yes | Yes  |         |                     |
-| hail-mary Fenrir game volumes, not Steam             | 1 miroir replica       | Yes                         | Yes | Yes  |         |                     |
+| Fenrir per-user disks                                | 1 on Xenonite SSD      |                             |     |      |         |                     |
+| Shared game library in `main/homelab/games`           | ZFS mirror             |                             | Yes | Yes  |         |                     |
 | eridani app volumes (`miroir`)                       | 1 miroir replica       | Yes                         | Yes |      |         |                     |
 | `main/homelab` (NFS volumes, photos, Immich library) | ZFS mirror             |                             | Yes | Yes  |         | Immich library only |
 | `main/personal/bwees`                                | ZFS mirror             |                             | Yes | Yes  | Yes     |                     |
@@ -58,10 +59,10 @@ CNPG does not make backups. Immich writes a `pg_dump` file every night to `backu
 
 ### Not backed up
 
-- `miroir-local` volumes that are not Fenrir game volumes and do not have the opt-in label. Examples are caches, model caches, and the whisper and piper data.
-- Steam game volumes. Steam downloads them again.
+- Fenrir keeps per-user disks on the Xenonite SSD. The shared game library stays on the NAS.
+- Local caches, model caches, and the Whisper and Piper data.
 - VM disks from CDI, for example `t3-root`.
-- PVCs with `backup.bwees.dev/enabled: 'false'`: `gatus-data`, `bind9-data`, `mosquitto-data`, `zulip-demo-*`, and `qbittorrent-tailscale-state`.
+- `gatus-data`, `bind9-data`, `mosquitto-data`, `zulip-demo-*`, and `qbittorrent-tailscale-state`.
 - Movies, TV, and downloads on all NAS shares.
 - The eridani and stepien Synology shares, other than the Immich libraries.
 
@@ -79,32 +80,20 @@ Sanoid also takes local ZFS snapshots of the personal data on astrophage. See [b
 
 ## How a volume gets a backup
 
-Two Kyverno GeneratingPolicies make the volsync objects from each PVC:
+Flux manages each backup with the application. The storage class does not select a backup destination.
 
-- [kubernetes/apps/base/storage/volsync/policy](../kubernetes/apps/base/storage/volsync/policy) makes `nas` and `b2`.
-- [kubernetes/apps/hail-mary/storage/volsync-futo-backups/policy](../kubernetes/apps/hail-mary/storage/volsync-futo-backups/policy) makes `futo`.
+1. Add one component per destination to `spec.components` in the application's `ks.yaml`.
+2. Select [B2](../kubernetes/components/volsync-b2), [NAS](../kubernetes/components/volsync-nas), or [FUTO](../kubernetes/components/volsync-futo).
+3. Set `APP` to the repository name in `spec.postBuild.substitute`.
+4. Set `VOLSYNC_CLAIM` to the PVC name.
+5. Set `VOLSYNC_UID` and `VOLSYNC_GID` if the files need a different user or group. Both default to 1000.
 
-A PVC gets a backup with no labels in two cases:
+See [Jellyfin](../kubernetes/apps/hail-mary/media/jellyfin/ks.yaml) for an application example.
+The [NAS backups](../kubernetes/apps/hail-mary/storage/nas-backups/ks.yaml) use ZFS snapshots and separate cache volumes.
+The [Eridani copy](../kubernetes/apps/hail-mary/storage/nas-backups/personal/eridani.yaml) has its own schedule.
 
-- The PVC is on `miroir`.
-- The PVC has a `direwolf/app` label with a value other than `steam`. Fenrir makes these PVCs, so it cannot add the opt-in label.
-
-Use these labels to change that:
-
-| Label                                       | Effect                                |
-| ------------------------------------------- | ------------------------------------- |
-| `backup.bwees.dev/enabled: 'false'`         | No backup                             |
-| `backup.bwees.dev/enabled: 'true'`          | Backup on a class other than `miroir` |
-| `backup.bwees.dev/<nas\|b2\|futo>: 'false'` | Skip one destination                  |
-
-The policy file lists the annotations for the mover user, group, and storage classes.
-
-The `eridani` copy is not from a policy. It is a ReplicationSource in [nas-backups/personal/eridani.yaml](../kubernetes/apps/hail-mary/storage/nas-backups/personal/eridani.yaml).
-
-The policies do not change or delete the objects that they made. This has two results:
-
-- A `'false'` label that you add after the first backup does not stop the backup. Delete the ReplicationSources and ExternalSecrets for that destination yourself.
-- When you delete a PVC, delete its ReplicationSources and ExternalSecrets yourself. If you do not, the heartbeat reports them as overdue.
+Remove the component to stop a backup. Flux removes the job and its ExternalSecret. VolSync removes the cache.
+Keep the remote repository for recovery.
 
 ## Monitoring
 

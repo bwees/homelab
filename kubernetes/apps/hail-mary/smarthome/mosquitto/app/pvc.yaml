@@ -6,8 +6,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: mosquitto-data
   namespace: smarthome
-  labels:
-    backup.bwees.dev/enabled: 'false'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir

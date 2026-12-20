@@ -4,8 +4,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: zulip-demo-data
   namespace: misc
-  labels:
-    backup.bwees.dev/enabled: 'false'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir
@@ -19,8 +17,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: zulip-demo-postgres
   namespace: misc
-  labels:
-    backup.bwees.dev/enabled: 'false'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir

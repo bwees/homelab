@@ -7,8 +7,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: bind9-data
   namespace: networking
-  labels:
-    backup.bwees.dev/enabled: 'false'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir
