@@ -3,10 +3,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: multus
-  annotations:
-    # Built on app-template, so the injected `controllers.main` would render a
-    # second, imageless workload.
-    lab.bwees/probe-defaults: disabled
 spec:
   interval: 1h
   chartRef:
