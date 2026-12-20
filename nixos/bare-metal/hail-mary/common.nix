@@ -14,6 +14,8 @@ in
   ];
 
   networking.networkmanager.enable = true;
+  # Grace and Rocky needed 105 seconds for DHCP after a power outage.
+  systemd.services.NetworkManager-wait-online.environment.NM_ONLINE_TIMEOUT = "150";
   time.timeZone = "America/Chicago";
 
   services.k3s.tokenFile = "/etc/rancher/k3s/cluster-token";

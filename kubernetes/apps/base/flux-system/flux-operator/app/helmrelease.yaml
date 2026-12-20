@@ -2,8 +2,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: flux-operator
-  annotations:
-    lab.bwees/probe-defaults: disabled
 spec:
   interval: 1h
   chartRef:

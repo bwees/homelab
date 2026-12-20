@@ -17,4 +17,12 @@ spec:
       namespace: storage
     - name: infisical
       namespace: secrets
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-nas
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: crosshatch
+      VOLSYNC_CLAIM: crosshatch-data
   targetNamespace: misc

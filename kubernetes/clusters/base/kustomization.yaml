@@ -61,36 +61,6 @@ patches:
                       kind: HelmRelease
                       annotationSelector: lab.bwees/upgrade-rollback!=disabled
 
-                  # `controllers` only means anything to app-template. Charts that
-                  # ship a strict values.schema.json reject it outright and their
-                  # upgrade fails, which leaves a NotReady HelmRelease silently
-                  # freezing every Kustomization that dependsOn it. Those charts
-                  # opt out with lab.bwees/probe-defaults: disabled ("!=" still
-                  # matches every release that omits the annotation).
-                  - patch: |-
-                      apiVersion: helm.toolkit.fluxcd.io/v2
-                      kind: HelmRelease
-                      metadata:
-                        name: _
-                      spec:
-                        values:
-                          controllers:
-                            main:
-                              containers:
-                                main:
-                                  probes:
-                                    liveness:
-                                      spec:
-                                        initialDelaySeconds: 60
-                                        timeoutSeconds: 5
-                                    readiness:
-                                      spec:
-                                        timeoutSeconds: 5
-                    target:
-                      group: helm.toolkit.fluxcd.io
-                      kind: HelmRelease
-                      annotationSelector: lab.bwees/probe-defaults!=disabled
-
                   - patch: |-
                       apiVersion: source.toolkit.fluxcd.io/v1
                       kind: OCIRepository
