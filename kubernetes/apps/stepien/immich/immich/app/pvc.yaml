@@ -9,3 +9,16 @@ spec:
   resources:
     requests:
       storage: 1Ti
+
+---
+# Not backed up: immich downloads this data again.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: immich-server-cache
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: miroir
+  resources:
+    requests:
+      storage: 1Gi

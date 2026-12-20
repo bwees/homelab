@@ -79,6 +79,7 @@ spec:
     server:
       controllers:
         main:
+          strategy: Recreate
           containers:
             main:
               env:
@@ -100,6 +101,9 @@ spec:
                   memory: 2Gi
                   gpu.bwees.dev/render: '1'
       persistence:
+        cache:
+          type: persistentVolumeClaim
+          existingClaim: immich-server-cache
         nas-media:
           existingClaim: nas-media
           globalMounts:
