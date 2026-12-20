@@ -52,18 +52,6 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: personal
-  labels:
-    backup.bwees.dev/enabled: 'true'
-    # This data is on the NAS, so a NAS backup of it has no value. eridani.yaml is the off-site copy.
-    backup.bwees.dev/nas: 'false'
-  annotations:
-    backup.bwees.dev/uid: '3000'
-    # astrophage keeps the dataset root at bwees:users 2775. With a matching group, kubelet does not
-    # change every file in the snapshot copy, so restic does not read every file again on each run.
-    backup.bwees.dev/gid: '100'
-    backup.bwees.dev/fs-group-change-policy: OnRootMismatch
-    backup.bwees.dev/snapshot-class: zfs
-    backup.bwees.dev/storage-class: zfs-personal
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: zfs-personal

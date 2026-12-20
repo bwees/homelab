@@ -3,8 +3,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: matter-server-data
   namespace: smarthome
-  annotations:
-    backup.bwees.dev/uid: '0'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir

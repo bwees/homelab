@@ -3,8 +3,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: alloc-data
   namespace: misc
-  annotations:
-    backup.bwees.dev/uid: '10001'
 spec:
   accessModes: [ReadWriteOnce]
   storageClassName: miroir
