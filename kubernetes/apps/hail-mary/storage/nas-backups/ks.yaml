@@ -21,6 +21,19 @@ spec:
     - name: infisical
       namespace: secrets
   path: ./kubernetes/apps/hail-mary/storage/nas-backups/personal
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: personal
+      VOLSYNC_CLAIM: personal
+      VOLSYNC_SNAPSHOTCLASS: zfs
+      VOLSYNC_SOURCECLASS: zfs-personal
+      VOLSYNC_CACHECLASS: zfs-personal
+      VOLSYNC_GROUP_POLICY: OnRootMismatch
+      VOLSYNC_UID: '3000'
+      VOLSYNC_GID: '100'
   targetNamespace: storage
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -44,4 +57,16 @@ spec:
     - name: infisical
       namespace: secrets
   path: ./kubernetes/apps/hail-mary/storage/nas-backups/homelab
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: homelab
+      VOLSYNC_CLAIM: homelab
+      VOLSYNC_SNAPSHOTCLASS: zfs
+      VOLSYNC_SOURCECLASS: zfs-main
+      VOLSYNC_CACHECLASS: zfs-main
+      VOLSYNC_GROUP_POLICY: OnRootMismatch
+      VOLSYNC_EXCLUDE_CACHES: 'true'
   targetNamespace: storage

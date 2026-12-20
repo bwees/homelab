@@ -20,4 +20,12 @@ spec:
     - name: media-library
     - name: gpu-device-plugin
       namespace: operators
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-nas
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: magpie
+      VOLSYNC_CLAIM: magpie-config
   targetNamespace: media

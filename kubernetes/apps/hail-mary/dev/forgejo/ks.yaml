@@ -19,4 +19,12 @@ spec:
       namespace: storage
     - name: infisical
       namespace: secrets
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-nas
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: forgejo
+      VOLSYNC_CLAIM: forgejo-data
   targetNamespace: dev

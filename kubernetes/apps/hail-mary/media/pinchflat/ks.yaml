@@ -18,4 +18,12 @@ spec:
     - name: infisical
       namespace: secrets
     - name: media-library
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-nas
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: pinchflat
+      VOLSYNC_CLAIM: pinchflat-config
   targetNamespace: media

@@ -13,4 +13,16 @@ spec:
   dependsOn:
     - name: csi-driver-nfs-config
       namespace: storage
+    - name: volsync
+      namespace: storage
+    - name: infisical
+      namespace: secrets
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-nas
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: dropla
+      VOLSYNC_CLAIM: dropla-config
   targetNamespace: storage

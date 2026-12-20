@@ -1,0 +1,52 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: ${APP}-restic-b2
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: infisical
+  target:
+    name: ${APP}-restic-b2
+    creationPolicy: Owner
+    template:
+      engineVersion: v2
+      data:
+        RESTIC_REPOSITORY: '{{ .REPOSITORY }}/${CLUSTER}/${APP}'
+        RESTIC_PASSWORD: '{{ .RESTIC_PASSWORD }}'
+        AWS_ACCESS_KEY_ID: '{{ .ACCESS_KEY_ID }}'
+        AWS_SECRET_ACCESS_KEY: '{{ .SECRET_ACCESS_KEY }}'
+  dataFrom:
+    - find:
+        path: /volsync/b2
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: ${APP}-b2
+spec:
+  sourcePVC: ${VOLSYNC_CLAIM}
+  trigger:
+    schedule: '0 2 * * *'
+  restic:
+    repository: ${APP}-restic-b2
+    copyMethod: Snapshot
+    volumeSnapshotClassName: ${VOLSYNC_SNAPSHOTCLASS:=miroir}
+    storageClassName: ${VOLSYNC_SOURCECLASS:=miroir-volsync-src}
+    cacheStorageClassName: ${VOLSYNC_CACHECLASS:=miroir-volsync-cache}
+    cacheCapacity: 2Gi
+    exclude:
+      caches: ${VOLSYNC_EXCLUDE_CACHES:=false}
+    moverSecurityContext:
+      runAsUser: ${VOLSYNC_UID:=1000}
+      runAsGroup: ${VOLSYNC_GID:=1000}
+      fsGroup: ${VOLSYNC_GID:=1000}
+      fsGroupChangePolicy: ${VOLSYNC_GROUP_POLICY:=Always}
+    pruneIntervalDays: 7
+    retain:
+      daily: 7
+      weekly: 2
+      monthly: 2
+      yearly: 1

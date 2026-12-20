@@ -19,4 +19,14 @@ spec:
       namespace: storage
     - name: infisical
       namespace: secrets
+  components:
+    - ../../../../../components/volsync-b2
+    - ../../../../../components/volsync-nas
+    - ../../../../../components/volsync-futo
+  postBuild:
+    substitute:
+      APP: music-assistant
+      VOLSYNC_CLAIM: music-assistant-data
+      VOLSYNC_UID: '0'
+      VOLSYNC_GID: '0'
   targetNamespace: smarthome
