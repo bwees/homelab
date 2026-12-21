@@ -22,6 +22,14 @@ The `nas`, `b2`, and `eridani` repositories are at `<destination>/<cluster>/<app
 | `miroir-local`             | 1                                                     | No VolSync backup             |
 | `nas`                      | 1 directory on the cluster's NAS share                | No, by volsync. See below.    |
 | `zfs-main`, `zfs-personal` | The astrophage ZFS mirror                             | Yes. These exist for backups. |
+| `miroir-volsync-cache`     | 2 on hail-mary (on 2 nodes), 1 on eridani and stepien | No. Restic caches only.       |
+
+`miroir-volsync-cache` keeps 2 copies on hail-mary on purpose. Do not set it to 1:
+
+- A volume with 1 copy is local to one node, so the VolSync mover must run on that node.
+- The mover also needs the snapshot clone. miroir puts the clone only on a node that has a copy of the app volume.
+- After a node loss or a rebuild, the cache can be on a node with no copy of the app volume. The backup then stays Pending until you delete the cache PVC.
+- Kubernetes does not let you change StorageClass parameters. To change the copy count, Flux must recreate the class, for example with the `kustomize.toolkit.fluxcd.io/force: enabled` annotation.
 
 Each cluster has its own NAS:
 
