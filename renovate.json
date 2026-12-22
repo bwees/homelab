@@ -41,6 +41,13 @@
       "automerge": false
     },
 
+    // The Simlock CLI, the bwees-fedora gateway, and the bwees/simlock-x86sim
+    // driver must run the same version. Update them together by hand.
+    {
+      "matchPackageNames": ["simlock"],
+      "enabled": false
+    },
+
     // Games on Whales only publishes moving tags, so updates arrive as digests.
     // New digests only apply to game pods created after the merge.
     {
