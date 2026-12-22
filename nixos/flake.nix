@@ -16,15 +16,11 @@
       url = "github:brizzbuzz/opnix/v0.12.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    agents = {
-      url = "github:bwees/skills-flake";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     # The agent instructions, skills and Claude settings come from here.
+    # Renovate can only update an input that has a commit in its URL.
     environment = {
-      url = "github:bwees/environment";
+      url = "github:bwees/environment/b5300c07d6b43155ef2926d7fd0e7019698f7045";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.agent-skills.follows = "agents";
     };
   };
 

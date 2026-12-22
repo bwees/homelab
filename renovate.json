@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>home-operations/renovate-presets"],
+  "nix": { "enabled": true },
   "customManagers": [
     {
       "customType": "regex",
@@ -59,6 +60,20 @@
       "automerge": true,
       "schedule": ["* 8-11 * * *"],
       "automergeSchedule": ["* 8-11 * * *"]
+    },
+
+    // Agent config from bwees/environment. Update the other flake inputs by hand.
+    {
+      "matchManagers": ["nix"],
+      "matchDepNames": ["!environment"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["nix"],
+      "matchDepNames": ["environment"],
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "environment",
+      "automerge": true
     },
 
     // Groups

@@ -1,22 +1,23 @@
 {
   "nodes": {
-    "agents": {
+    "agents-flake": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs-unstable"
+          "environment",
+          "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796611711,
-        "narHash": "sha256-75aPtNl79I8kKWdJSyk9U2LxQxAvA21WJFGeozgRmF4=",
+        "lastModified": 1797911631,
+        "narHash": "sha256-dND4NxQNvbR78yZM1zcf/105MuwdYbZNLMOpI1WngYY=",
         "owner": "bwees",
-        "repo": "skills-flake",
-        "rev": "4e981ec444dc685bb85af399f2cdcd16b6e9a6cf",
+        "repo": "agents-flake",
+        "rev": "41e51acb7f1d95757b2657ce95dd32c174ac3b02",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
-        "repo": "skills-flake",
+        "repo": "agents-flake",
         "type": "github"
       }
     },
@@ -133,9 +134,7 @@
     },
     "environment": {
       "inputs": {
-        "agent-skills": [
-          "agents"
-        ],
+        "agents-flake": "agents-flake",
         "config-merges": "config-merges",
         "darwin-custom-icons": "darwin-custom-icons",
         "darwin-login-items": "darwin-login-items",
@@ -149,16 +148,17 @@
         "vercel-skills": "vercel-skills"
       },
       "locked": {
-        "lastModified": 1796587624,
-        "narHash": "sha256-y4FOFlLZjY9Q47qEomsJc02Z19UMgO3Xc4RpIDFjWq0=",
+        "lastModified": 1797911673,
+        "narHash": "sha256-glCzutY53F/U8bM1cXylpZPPhEztFqkUHaGO4dX2HWQ=",
         "owner": "bwees",
         "repo": "environment",
-        "rev": "61edd22b86397ac36c0e797b367e6918b796c2c8",
+        "rev": "b5300c07d6b43155ef2926d7fd0e7019698f7045",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "environment",
+        "rev": "b5300c07d6b43155ef2926d7fd0e7019698f7045",
         "type": "github"
       }
     },
@@ -320,7 +320,6 @@
     },
     "root": {
       "inputs": {
-        "agents": "agents",
         "comin": "comin",
         "disko": "disko",
         "environment": "environment",
