@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796611711,
-        "narHash": "sha256-75aPtNl79I8kKWdJSyk9U2LxQxAvA21WJFGeozgRmF4=",
+        "lastModified": 1797911631,
+        "narHash": "sha256-dND4NxQNvbR78yZM1zcf/105MuwdYbZNLMOpI1WngYY=",
         "owner": "bwees",
         "repo": "agents-flake",
-        "rev": "4e981ec444dc685bb85af399f2cdcd16b6e9a6cf",
+        "rev": "41e51acb7f1d95757b2657ce95dd32c174ac3b02",
         "type": "github"
       },
       "original": {
@@ -148,17 +148,17 @@
         "vercel-skills": "vercel-skills"
       },
       "locked": {
-        "lastModified": 1797908992,
-        "narHash": "sha256-k3jNDbvzcIlFWt8/OPb/ZpBlHyojOFGTlvjNi9FBliw=",
+        "lastModified": 1797911673,
+        "narHash": "sha256-glCzutY53F/U8bM1cXylpZPPhEztFqkUHaGO4dX2HWQ=",
         "owner": "bwees",
         "repo": "environment",
-        "rev": "4a1776f3b77915d42cb88d01029e87ee40b31112",
+        "rev": "b5300c07d6b43155ef2926d7fd0e7019698f7045",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "environment",
-        "rev": "4a1776f3b77915d42cb88d01029e87ee40b31112",
+        "rev": "b5300c07d6b43155ef2926d7fd0e7019698f7045",
         "type": "github"
       }
     },
