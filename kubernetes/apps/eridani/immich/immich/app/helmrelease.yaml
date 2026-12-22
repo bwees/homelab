@@ -74,7 +74,7 @@ spec:
               TZ: America/New_York
             image:
               # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
-              tag: 'v4.0.0'
+              tag: 'v4.0.1'
 
     server:
       defaultPodOptions:
