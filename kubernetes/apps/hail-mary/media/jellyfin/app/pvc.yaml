@@ -14,11 +14,11 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: jellyfin-cache
+  name: jellyfin-cache-miroir
   namespace: media
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: miroir-local
+  storageClassName: miroir
   resources:
     requests:
       storage: 5Gi

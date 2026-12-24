@@ -3,11 +3,11 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: wyoming-piper-data
+  name: wyoming-piper-data-miroir
   namespace: smarthome
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: miroir-local
+  storageClassName: miroir
   resources:
     requests:
       storage: 1Gi

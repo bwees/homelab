@@ -107,7 +107,7 @@ spec:
           - path: /config
       # Re-downloadable data, kept out of the config PVC so volsync skips it.
       redownloadable:
-        existingClaim: jellyfin-cache
+        existingClaim: jellyfin-cache-miroir
         globalMounts:
           - path: /config/data/metadata
             subPath: metadata

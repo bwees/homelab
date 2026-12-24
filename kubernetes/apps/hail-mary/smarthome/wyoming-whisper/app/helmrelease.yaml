@@ -83,6 +83,6 @@ spec:
 
     persistence:
       data:
-        existingClaim: wyoming-whisper-data
+        existingClaim: wyoming-whisper-data-miroir
         globalMounts:
           - path: /data

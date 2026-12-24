@@ -65,6 +65,6 @@ spec:
 
     persistence:
       data:
-        existingClaim: wyoming-piper-data
+        existingClaim: wyoming-piper-data-miroir
         globalMounts:
           - path: /data

@@ -180,4 +180,4 @@ spec:
       persistence:
         cache:
           type: persistentVolumeClaim
-          existingClaim: immich-ml-cache
+          existingClaim: immich-ml-cache-miroir

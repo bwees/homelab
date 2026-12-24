@@ -3,11 +3,11 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: wyoming-whisper-data
+  name: wyoming-whisper-data-miroir
   namespace: smarthome
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: miroir-local
+  storageClassName: miroir
   resources:
     requests:
       storage: 5Gi
