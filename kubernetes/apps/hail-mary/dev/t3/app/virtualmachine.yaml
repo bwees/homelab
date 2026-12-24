@@ -21,7 +21,7 @@ spec:
           volumeMode: Filesystem
           resources:
             requests:
-              storage: 64Gi
+              storage: 128Gi
   template:
     spec:
       # The other nodes have no /dev/kvm.
