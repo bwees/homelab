@@ -83,6 +83,8 @@ in
     wantedBy = [ "multi-user.target" ];
     after = [ "tailscaled-set.service" ];
     path = [ config.services.tailscale.package ] ++ tools;
+    # One Go compile can use more than 3 GB.
+    environment.GOFLAGS = "-p=3";
     preStart = ''
       mkdir -p ${browserDir}
       ln -sfn ${pkgs.chromium}/bin/chromium ${browserDir}/chrome-headless-shell
