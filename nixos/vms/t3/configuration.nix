@@ -70,6 +70,14 @@ in
     wants = [ "cloud-config.service" ];
   };
 
+  services.earlyoom = {
+    enable = true;
+    extraArgs = [
+      "--avoid"
+      "^t3$"
+    ];
+  };
+
   systemd.services.t3 = {
     description = "T3 Code";
     wantedBy = [ "multi-user.target" ];
