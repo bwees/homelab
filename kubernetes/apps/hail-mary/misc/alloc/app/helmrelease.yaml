@@ -16,7 +16,7 @@ spec:
           main:
             image:
               repository: ghcr.io/bwees/alloc
-              tag: 'v0.6.0'
+              tag: 'v0.7.0'
             env:
               PORT: '3000'
               DATA_DIR: /data
