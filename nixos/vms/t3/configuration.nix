@@ -59,6 +59,14 @@ in
     eval "$(${lib.getExe pkgs.mise} activate zsh)"
   '';
 
+  # mise compiles node, python, ruby and erlang on NixOS unless this is false.
+  # https://mise.jdx.dev/configuration/settings.html#all_compile
+  environment.etc."mise/config.toml".text = ''
+    [settings]
+    all_compile = false
+  '';
+  programs.nix-ld.enable = true;
+
   fonts.enableDefaultPackages = true;
 
   # cloud-init writes this key on first boot.
