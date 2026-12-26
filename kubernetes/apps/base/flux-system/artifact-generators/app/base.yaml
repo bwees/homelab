@@ -1,0 +1,16 @@
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: base
+spec:
+  sources:
+    - alias: repo
+      kind: GitRepository
+      name: flux-system
+  pathPattern: '@repo/kubernetes/apps/base/{group}/{app}'
+  artifacts:
+    - name: base-{group}-{app}
+      originRevision: '@repo'
+      copy:
+        - from: '@repo/kubernetes/apps/base/{group}/{app}/**'
+          to: '@artifact/kubernetes/apps/base/{group}/{app}/'

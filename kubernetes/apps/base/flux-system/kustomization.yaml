@@ -6,5 +6,6 @@ namespace: flux-system
 resources:
   - flux-operator/ks.yaml
   - flux-instance/ks.yaml
+  - artifact-generators/ks.yaml
   - github-webhook/ks.yaml
   - github-status/ks.yaml
