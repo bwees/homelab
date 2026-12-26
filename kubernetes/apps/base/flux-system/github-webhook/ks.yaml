@@ -10,9 +10,4 @@ spec:
     kind: ExternalArtifact
     name: base-flux-system-github-webhook
     namespace: flux-system
-  dependsOn:
-    - name: infisical
-      namespace: secrets
-    - name: envoy-gateway
-      namespace: networking
   targetNamespace: flux-system

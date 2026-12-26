@@ -11,6 +11,3 @@ spec:
     kind: ExternalArtifact
     name: base-networking-external-dns
     namespace: flux-system
-  dependsOn:
-    - name: infisical
-      namespace: secrets

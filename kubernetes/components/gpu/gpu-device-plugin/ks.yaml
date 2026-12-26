@@ -9,8 +9,6 @@ spec:
   timeout: 10m
   prune: true
   wait: true
-  dependsOn:
-    - name: node-feature-discovery
   sourceRef:
     kind: GitRepository
     name: flux-system

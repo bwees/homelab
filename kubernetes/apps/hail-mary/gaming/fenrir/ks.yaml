@@ -30,8 +30,4 @@ spec:
     kind: ExternalArtifact
     name: gaming-fenrir
     namespace: flux-system
-  dependsOn:
-    - name: fenrir
-    - name: csi-driver-nfs-config
-      namespace: storage
   targetNamespace: gaming

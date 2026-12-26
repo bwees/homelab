@@ -13,8 +13,6 @@ spec:
   dependsOn:
     - name: multus-networks
       namespace: networking
-    - name: miroir-config
-      namespace: storage
   targetNamespace: smarthome
   postBuild:
     substitute:

@@ -10,16 +10,6 @@ spec:
     kind: ExternalArtifact
     name: media-magpie
     namespace: flux-system
-  dependsOn:
-    - name: miroir-config
-      namespace: storage
-    - name: volsync
-      namespace: storage
-    - name: infisical
-      namespace: secrets
-    - name: media-library
-    - name: gpu-device-plugin
-      namespace: operators
   components:
     - ../../../../../components/volsync-b2
     - ../../../../../components/volsync-nas

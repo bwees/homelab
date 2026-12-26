@@ -26,8 +26,6 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  dependsOn:
-    - name: csi-driver-nfs
   sourceRef:
     kind: ExternalArtifact
     name: base-storage-csi-driver-nfs

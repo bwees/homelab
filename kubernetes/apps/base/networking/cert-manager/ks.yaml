@@ -26,10 +26,6 @@ spec:
   timeout: 5m
   prune: true
   wait: false
-  dependsOn:
-    - name: cert-manager
-    - name: infisical
-      namespace: secrets
   sourceRef:
     kind: ExternalArtifact
     name: base-networking-cert-manager

@@ -10,9 +10,4 @@ spec:
     kind: ExternalArtifact
     name: misc-zulip-demo
     namespace: flux-system
-  dependsOn:
-    - name: miroir-config
-      namespace: storage
-    - name: infisical
-      namespace: secrets
   targetNamespace: misc

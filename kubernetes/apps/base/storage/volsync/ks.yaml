@@ -28,8 +28,6 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  dependsOn:
-    - name: volsync
   sourceRef:
     kind: ExternalArtifact
     name: base-storage-volsync

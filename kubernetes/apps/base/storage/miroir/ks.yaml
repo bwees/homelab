@@ -28,8 +28,6 @@ spec:
   timeout: 15m
   prune: true
   wait: true
-  dependsOn:
-    - name: miroir
   sourceRef:
     kind: ExternalArtifact
     name: base-storage-miroir
