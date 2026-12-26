@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: operators
 resources:
   - namespace.yaml
+  - agent-kubectl/ks.yaml
   - cloudnative-pg/ks.yaml
   - metrics-server/ks.yaml
   - reloader/ks.yaml
