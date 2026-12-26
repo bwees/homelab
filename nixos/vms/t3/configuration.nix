@@ -45,6 +45,7 @@ in
   imports = [
     ../../lib/tailscale.nix
     ./agents.nix
+    ./kube.nix
     ./simlock.nix
     ./ssh-keys.nix
   ];
