@@ -10,7 +10,4 @@ spec:
     kind: ExternalArtifact
     name: base-flux-system-github-status
     namespace: flux-system
-  dependsOn:
-    - name: infisical
-      namespace: secrets
   targetNamespace: flux-system

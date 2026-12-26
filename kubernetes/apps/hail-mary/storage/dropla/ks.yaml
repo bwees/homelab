@@ -10,13 +10,6 @@ spec:
     kind: ExternalArtifact
     name: storage-dropla
     namespace: flux-system
-  dependsOn:
-    - name: csi-driver-nfs-config
-      namespace: storage
-    - name: volsync
-      namespace: storage
-    - name: infisical
-      namespace: secrets
   components:
     - ../../../../../components/volsync-b2
     - ../../../../../components/volsync-nas

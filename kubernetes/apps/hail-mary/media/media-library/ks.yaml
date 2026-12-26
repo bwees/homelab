@@ -11,7 +11,4 @@ spec:
     kind: ExternalArtifact
     name: media-media-library
     namespace: flux-system
-  dependsOn:
-    - name: csi-driver-nfs-config
-      namespace: storage
   targetNamespace: media

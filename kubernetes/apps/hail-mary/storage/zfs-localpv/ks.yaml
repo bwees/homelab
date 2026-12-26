@@ -29,8 +29,6 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  dependsOn:
-    - name: zfs-localpv
   sourceRef:
     kind: ExternalArtifact
     name: storage-zfs-localpv

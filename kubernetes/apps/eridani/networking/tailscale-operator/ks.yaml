@@ -9,8 +9,6 @@ spec:
   timeout: 5m
   prune: true
   wait: false
-  dependsOn:
-    - name: tailscale-operator
   sourceRef:
     kind: ExternalArtifact
     name: networking-tailscale-operator

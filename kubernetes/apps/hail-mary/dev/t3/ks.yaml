@@ -14,14 +14,5 @@ spec:
     kind: ExternalArtifact
     name: dev-t3
     namespace: flux-system
-  dependsOn:
-    - name: kubevirt
-      namespace: operators
-    - name: cdi
-      namespace: operators
-    - name: miroir-config
-      namespace: storage
-    - name: infisical
-      namespace: secrets
   path: ./kubernetes/apps/hail-mary/dev/t3/app
   targetNamespace: dev

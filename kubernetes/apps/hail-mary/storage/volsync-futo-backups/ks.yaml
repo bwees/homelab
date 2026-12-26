@@ -10,9 +10,4 @@ spec:
     kind: ExternalArtifact
     name: storage-volsync-futo-backups
     namespace: flux-system
-  dependsOn:
-    - name: volsync
-      namespace: storage
-    - name: infisical
-      namespace: secrets
   targetNamespace: storage

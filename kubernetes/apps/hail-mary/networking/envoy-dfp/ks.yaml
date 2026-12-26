@@ -10,11 +10,7 @@ spec:
   prune: true
   wait: false
   dependsOn:
-    - name: envoy-gateway
     - name: bind9
-    - name: cert-manager-issuers
-    - name: infisical
-      namespace: secrets
   sourceRef:
     kind: ExternalArtifact
     name: networking-envoy-dfp

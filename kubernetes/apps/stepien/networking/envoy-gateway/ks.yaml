@@ -9,8 +9,6 @@ spec:
   timeout: 5m
   prune: true
   wait: false
-  dependsOn:
-    - name: envoy-gateway
   sourceRef:
     kind: ExternalArtifact
     name: networking-envoy-gateway

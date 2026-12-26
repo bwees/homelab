@@ -10,8 +10,4 @@ spec:
     kind: ExternalArtifact
     name: dev-gickup
     namespace: flux-system
-  dependsOn:
-    - name: forgejo
-    - name: infisical
-      namespace: secrets
   targetNamespace: dev

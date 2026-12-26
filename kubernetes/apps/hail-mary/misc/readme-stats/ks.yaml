@@ -10,7 +10,4 @@ spec:
     kind: ExternalArtifact
     name: misc-readme-stats
     namespace: flux-system
-  dependsOn:
-    - name: infisical
-      namespace: secrets
   targetNamespace: misc

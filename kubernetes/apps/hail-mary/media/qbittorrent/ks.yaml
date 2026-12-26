@@ -10,14 +10,6 @@ spec:
     kind: ExternalArtifact
     name: media-qbittorrent
     namespace: flux-system
-  dependsOn:
-    - name: miroir-config
-      namespace: storage
-    - name: volsync
-      namespace: storage
-    - name: infisical
-      namespace: secrets
-    - name: media-library
   components:
     - ../../../../../components/volsync-b2
     - ../../../../../components/volsync-nas

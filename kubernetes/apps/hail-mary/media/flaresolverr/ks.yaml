@@ -10,6 +10,4 @@ spec:
     kind: ExternalArtifact
     name: media-flaresolverr
     namespace: flux-system
-  dependsOn:
-    - name: tailscale
   targetNamespace: media

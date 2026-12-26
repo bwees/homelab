@@ -10,7 +10,4 @@ spec:
     kind: ExternalArtifact
     name: smarthome-wyoming-piper
     namespace: flux-system
-  dependsOn:
-    - name: miroir-config
-      namespace: storage
   targetNamespace: smarthome

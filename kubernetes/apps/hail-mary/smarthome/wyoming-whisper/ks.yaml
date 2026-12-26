@@ -10,9 +10,4 @@ spec:
     kind: ExternalArtifact
     name: smarthome-wyoming-whisper
     namespace: flux-system
-  dependsOn:
-    - name: miroir-config
-      namespace: storage
-    - name: gpu-device-plugin
-      namespace: operators
   targetNamespace: smarthome
