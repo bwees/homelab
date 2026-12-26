@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797911631,
-        "narHash": "sha256-dND4NxQNvbR78yZM1zcf/105MuwdYbZNLMOpI1WngYY=",
+        "lastModified": 1798303592,
+        "narHash": "sha256-JSYn/8MJy/2Nd0IkioalH/KQhoqdQqGsHeXaBsD3Who=",
         "owner": "bwees",
         "repo": "agents-flake",
-        "rev": "41e51acb7f1d95757b2657ce95dd32c174ac3b02",
+        "rev": "c2bf869ac66de676a25046ea92224d9110a1510b",
         "type": "github"
       },
       "original": {
@@ -138,6 +138,7 @@
         "config-merges": "config-merges",
         "darwin-custom-icons": "darwin-custom-icons",
         "darwin-login-items": "darwin-login-items",
+        "kube-wait": "kube-wait",
         "mattpocock-skills": "mattpocock-skills",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
@@ -148,17 +149,17 @@
         "vercel-skills": "vercel-skills"
       },
       "locked": {
-        "lastModified": 1798233697,
-        "narHash": "sha256-1+SbTtvcONs0XOo9PuoewSaG31sqGsbDLlAOd1BcsTE=",
+        "lastModified": 1798303704,
+        "narHash": "sha256-D2f5Zo82qpSCZ8MY5lTzaf1v+P7QekJYsPL9lbCs540=",
         "owner": "bwees",
         "repo": "environment",
-        "rev": "38d0627f85f08467c1c944817221abf76d949c66",
+        "rev": "83ff586dc761c868b68cf92dcb4ca7edea58c68b",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "environment",
-        "rev": "38d0627f85f08467c1c944817221abf76d949c66",
+        "rev": "83ff586dc761c868b68cf92dcb4ca7edea58c68b",
         "type": "github"
       }
     },
@@ -193,6 +194,27 @@
       "original": {
         "owner": "numtide",
         "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "kube-wait": {
+      "inputs": {
+        "nixpkgs": [
+          "environment",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798303670,
+        "narHash": "sha256-1Ybxp05JxrGSMm4Exhmf+as29n5PlNg3g2uvGiLlvFI=",
+        "owner": "bwees",
+        "repo": "kube-wait",
+        "rev": "6278ae80aaadd6ba2d67f7fde7dac54843be0bf1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwees",
+        "repo": "kube-wait",
         "type": "github"
       }
     },
