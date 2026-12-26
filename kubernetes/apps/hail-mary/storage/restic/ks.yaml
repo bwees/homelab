@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-restic
     namespace: flux-system
   path: ./kubernetes/apps/hail-mary/storage/restic/app
   targetNamespace: storage

@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/storage/dropla/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-dropla
     namespace: flux-system
   dependsOn:
     - name: csi-driver-nfs-config

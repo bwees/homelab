@@ -12,8 +12,8 @@ spec:
   dependsOn:
     - name: snapshot-controller
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-storage-volsync
     namespace: flux-system
   path: ./kubernetes/apps/base/storage/volsync/app
   targetNamespace: storage
@@ -31,8 +31,8 @@ spec:
   dependsOn:
     - name: volsync
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-storage-volsync
     namespace: flux-system
   path: ./kubernetes/apps/base/storage/volsync/heartbeat
   targetNamespace: storage

@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-networking-envoy-gateway
     namespace: flux-system
   path: ./kubernetes/apps/base/networking/envoy-gateway/app
   targetNamespace: networking

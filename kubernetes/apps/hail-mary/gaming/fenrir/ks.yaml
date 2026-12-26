@@ -9,8 +9,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: gaming-fenrir
     namespace: flux-system
   dependsOn:
     - name: cert-manager
@@ -27,8 +27,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/gaming/fenrir/games
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: gaming-fenrir
     namespace: flux-system
   dependsOn:
     - name: fenrir

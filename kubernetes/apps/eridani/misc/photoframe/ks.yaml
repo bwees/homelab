@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/eridani/misc/photoframe/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: misc-photoframe
     namespace: flux-system
   dependsOn:
     - name: miroir-config

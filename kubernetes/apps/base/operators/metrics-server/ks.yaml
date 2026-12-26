@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-operators-metrics-server
     namespace: flux-system
   path: ./kubernetes/apps/base/operators/metrics-server/app
   targetNamespace: operators

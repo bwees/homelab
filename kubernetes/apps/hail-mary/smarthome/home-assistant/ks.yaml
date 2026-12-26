@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/smarthome/home-assistant/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: smarthome-home-assistant
     namespace: flux-system
   dependsOn:
     - name: multus-networks

@@ -12,7 +12,7 @@ spec:
   dependsOn:
     - name: envoy-gateway
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: networking-envoy-gateway
     namespace: flux-system
   path: ./kubernetes/apps/stepien/networking/envoy-gateway/config

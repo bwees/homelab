@@ -11,8 +11,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-nas-backups
     namespace: flux-system
   dependsOn:
     - name: zfs-localpv-config
@@ -47,8 +47,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-nas-backups
     namespace: flux-system
   dependsOn:
     - name: zfs-localpv-config

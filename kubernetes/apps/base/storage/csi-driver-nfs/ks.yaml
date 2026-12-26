@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-storage-csi-driver-nfs
     namespace: flux-system
   path: ./kubernetes/apps/base/storage/csi-driver-nfs/app
   targetNamespace: storage
@@ -29,7 +29,7 @@ spec:
   dependsOn:
     - name: csi-driver-nfs
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-storage-csi-driver-nfs
     namespace: flux-system
   path: ./kubernetes/apps/base/storage/csi-driver-nfs/config

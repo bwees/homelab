@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/media/prowlarr/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-prowlarr
     namespace: flux-system
   dependsOn:
     - name: miroir-config

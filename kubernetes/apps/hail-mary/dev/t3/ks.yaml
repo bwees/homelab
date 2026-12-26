@@ -11,8 +11,8 @@ spec:
   # The first disk import can take longer than the timeout.
   wait: false
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: dev-t3
     namespace: flux-system
   dependsOn:
     - name: kubevirt

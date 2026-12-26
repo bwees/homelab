@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: operators-descheduler
     namespace: flux-system
   path: ./kubernetes/apps/hail-mary/operators/descheduler/app
   targetNamespace: operators
