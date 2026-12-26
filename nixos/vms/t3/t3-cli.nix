@@ -7,8 +7,8 @@
 
 let
   # renovate: datasource=github-release-attachments depName=pingdotgg/t3code
-  tag = "v0.1.17";
-  sha256 = "bf4f5fb427ccc44d980f67884252febc8f34f5902ac07734c1cac2b2b33f332e";
+  tag = "v0.1.18";
+  sha256 = "f0e117ca1fd9319a6161db432f99db7f51ef26d59e1efdb5dd3001eab97f75b2";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "t3";
