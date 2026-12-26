@@ -19,8 +19,6 @@ stdenv.mkDerivation (finalAttrs: {
     inherit sha256;
   };
 
-  sourceRoot = "t3-${finalAttrs.version}-linux-x64";
-
   nativeBuildInputs = [ autoPatchelfHook ];
   buildInputs = [ stdenv.cc.cc.lib ];
 
@@ -38,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # T3 looks for its headless browser under this version. Bump it with `tag`, from
   # VERSION in apps/server/src/preview/PreviewBrowser.ts at the release tag.
-  passthru.chromeVersion = "158.0.8127.88";
+  passthru.chromeVersion = "159.0.8154.112";
 
   meta = {
     description = "T3 Code";
