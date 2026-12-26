@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-networking-cert-manager
     namespace: flux-system
   path: ./kubernetes/apps/base/networking/cert-manager/app
   targetNamespace: networking
@@ -31,7 +31,7 @@ spec:
     - name: infisical
       namespace: secrets
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-networking-cert-manager
     namespace: flux-system
   path: ./kubernetes/apps/base/networking/cert-manager/issuers

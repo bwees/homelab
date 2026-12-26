@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/misc/alloc/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: misc-alloc
     namespace: flux-system
   dependsOn:
     - name: miroir-config

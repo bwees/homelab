@@ -7,7 +7,7 @@ spec:
   path: ./kubernetes/apps/base/monitoring/gatus-reader/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-monitoring-gatus-reader
     namespace: flux-system
   targetNamespace: monitoring

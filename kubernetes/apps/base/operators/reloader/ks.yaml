@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-operators-reloader
     namespace: flux-system
   path: ./kubernetes/apps/base/operators/reloader/app
   targetNamespace: operators

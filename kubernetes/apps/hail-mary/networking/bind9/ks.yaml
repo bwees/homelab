@@ -14,8 +14,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: networking-bind9
     namespace: flux-system
   dependsOn:
     - name: miroir-config

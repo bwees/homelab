@@ -16,8 +16,8 @@ spec:
       kind: KubeVirt
       current: status.phase == 'Deployed'
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: operators-kubevirt
     namespace: flux-system
   path: ./kubernetes/apps/hail-mary/operators/kubevirt/app
   targetNamespace: kubevirt

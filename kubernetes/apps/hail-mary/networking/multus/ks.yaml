@@ -11,8 +11,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: networking-multus
     namespace: flux-system
   targetNamespace: networking
 ---
@@ -30,7 +30,7 @@ spec:
   dependsOn:
     - name: multus
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: networking-multus
     namespace: flux-system
   targetNamespace: networking

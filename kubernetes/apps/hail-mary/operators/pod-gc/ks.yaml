@@ -7,7 +7,7 @@ spec:
   path: ./kubernetes/apps/hail-mary/operators/pod-gc/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: operators-pod-gc
     namespace: flux-system
   targetNamespace: operators

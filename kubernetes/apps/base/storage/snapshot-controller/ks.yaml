@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-storage-snapshot-controller
     namespace: flux-system
   path: ./kubernetes/apps/base/storage/snapshot-controller/app
   targetNamespace: storage

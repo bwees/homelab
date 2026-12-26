@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/base/flux-system/github-webhook/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-flux-system-github-webhook
     namespace: flux-system
   dependsOn:
     - name: infisical

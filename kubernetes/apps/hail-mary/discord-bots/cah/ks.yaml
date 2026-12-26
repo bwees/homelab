@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/discord-bots/cah/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: discord-bots-cah
     namespace: flux-system
   dependsOn:
     - name: miroir-config

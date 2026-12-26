@@ -8,7 +8,7 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-media-library
     namespace: flux-system
   targetNamespace: media

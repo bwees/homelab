@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/storage/volsync-futo-backups/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-volsync-futo-backups
     namespace: flux-system
   dependsOn:
     - name: volsync

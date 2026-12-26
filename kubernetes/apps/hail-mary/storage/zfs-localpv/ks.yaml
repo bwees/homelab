@@ -13,8 +13,8 @@ spec:
     - name: snapshot-controller
       namespace: storage
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-zfs-localpv
     namespace: flux-system
   path: ./kubernetes/apps/hail-mary/storage/zfs-localpv/app
   targetNamespace: storage
@@ -32,7 +32,7 @@ spec:
   dependsOn:
     - name: zfs-localpv
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-zfs-localpv
     namespace: flux-system
   path: ./kubernetes/apps/hail-mary/storage/zfs-localpv/config

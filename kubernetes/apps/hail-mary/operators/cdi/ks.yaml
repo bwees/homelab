@@ -14,8 +14,8 @@ spec:
       kind: CDI
       current: status.phase == 'Deployed'
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: operators-cdi
     namespace: flux-system
   path: ./kubernetes/apps/hail-mary/operators/cdi/app
   targetNamespace: cdi

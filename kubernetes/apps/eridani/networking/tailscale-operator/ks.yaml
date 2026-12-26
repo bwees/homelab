@@ -12,7 +12,7 @@ spec:
   dependsOn:
     - name: tailscale-operator
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: networking-tailscale-operator
     namespace: flux-system
   path: ./kubernetes/apps/eridani/networking/tailscale-operator/proxies

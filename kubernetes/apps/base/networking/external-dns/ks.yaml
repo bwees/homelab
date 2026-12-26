@@ -8,8 +8,8 @@ spec:
   path: ./kubernetes/apps/base/networking/external-dns/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-networking-external-dns
     namespace: flux-system
   dependsOn:
     - name: infisical

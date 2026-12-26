@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/hail-mary/smarthome/music-assistant/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: smarthome-music-assistant
     namespace: flux-system
   dependsOn:
     - name: multus-networks

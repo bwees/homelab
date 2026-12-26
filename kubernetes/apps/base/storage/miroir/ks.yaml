@@ -12,8 +12,8 @@ spec:
   dependsOn:
     - name: snapshot-controller
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-storage-miroir
     namespace: flux-system
   path: ./kubernetes/apps/base/storage/miroir/app
   targetNamespace: storage
@@ -31,7 +31,7 @@ spec:
   dependsOn:
     - name: miroir
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-storage-miroir
     namespace: flux-system
   path: ./kubernetes/apps/base/storage/miroir/config

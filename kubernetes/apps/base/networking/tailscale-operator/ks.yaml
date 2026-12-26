@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true # wait for the HelmRelease (and its CRDs) to be ready
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-networking-tailscale-operator
     namespace: flux-system
   path: ./kubernetes/apps/base/networking/tailscale-operator/app
   targetNamespace: networking

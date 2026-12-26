@@ -8,8 +8,8 @@ spec:
   prune: true
   targetNamespace: immich
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: immich-immich
     namespace: flux-system
   components:
     - ../../../../../components/postgres
