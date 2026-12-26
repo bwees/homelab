@@ -1,84 +1,43 @@
-{ pkgs, pkgs-unstable, ... }:
+{ inputs, ... }:
 
-# Loads the SSH key and the git signing key from 1Password into an ssh-agent on every
-# boot. The private keys stay in the agent's memory and are never written to disk. A
-# service account token comes in on a KubeVirt disk made from the t3-op secret.
+# Gives T3 the SSH key and the git signing key from 1Password. The agent-secrets daemon
+# keeps the keys in memory and answers only processes of the t3 service. A service
+# account token comes in on a KubeVirt disk made from the t3-op secret.
 let
-  # The Developer vault. Item IDs stay the same when an item is renamed.
-  keys = [
-    "op://Developer/hvpovu3yb2vmetuhwckjecnmma" # bwees SSH Key
-    "op://Developer/d2tnt2lu7nhq37qiyroczoyx2y" # Git Commit Signing
-  ];
   # The Git Commit Signing public key. GitHub has it as a signing key and as an
   # authentication key.
   signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAuYih7LaCHvoa+3P6GjKtGpSWci/qX1OMjKRFk+TbIq";
 
   tokenDir = "/run/op-token";
-  agentSocket = "/run/ssh-agent/agent.sock";
 in
 {
+  imports = [ inputs.agent-secrets.nixosModules.default ];
+
+  # The files on the disk are readable by all users, so the mount changes their modes.
   fileSystems.${tokenDir} = {
     device = "/dev/disk/by-id/virtio-op-token";
     fsType = "iso9660";
     options = [
       "ro"
       "nofail"
+      "overriderockperm"
+      "uid=0"
+      "gid=0"
+      "mode=0400"
+      "dmode=0500"
     ];
   };
 
-  systemd.services.ssh-agent = {
-    description = "SSH agent for bwees";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      User = "bwees";
-      RuntimeDirectory = "ssh-agent";
-      RuntimeDirectoryMode = "0700";
-      ExecStart = "${pkgs.openssh}/bin/ssh-agent -D -a ${agentSocket}";
-      Restart = "always";
-    };
-  };
-
-  # Starts with the agent every time, so a restarted agent gets the keys back.
-  systemd.services.ssh-keys = {
-    description = "Load SSH keys from 1Password into the agent";
-    wantedBy = [ "ssh-agent.service" ];
-    bindsTo = [ "ssh-agent.service" ];
-    wants = [ "network-online.target" ];
-    after = [
-      "ssh-agent.service"
-      "network-online.target"
+  services.agent-secrets = {
+    enable = true;
+    # The Developer vault. Item IDs stay the same when an item is renamed.
+    sshKeys = [
+      "op://Developer/hvpovu3yb2vmetuhwckjecnmma/private key" # bwees SSH Key
+      "op://Developer/d2tnt2lu7nhq37qiyroczoyx2y/private key" # Git Commit Signing
     ];
-    unitConfig.RequiresMountsFor = tokenDir;
-    path = [
-      pkgs-unstable._1password-cli
-      pkgs.openssh
-    ];
-    environment.SSH_AUTH_SOCK = agentSocket;
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      User = "bwees";
-      # 1Password can be briefly unreachable while the network comes up.
-      Restart = "on-failure";
-      RestartSec = 10;
-    };
-    script = ''
-      export OP_SERVICE_ACCOUNT_TOKEN="$(cat ${tokenDir}/token)"
-      for key in ${toString (map (k: ''"${k}"'') keys)}; do
-        op read "$key/private key?ssh-format=openssh" | ssh-add -
-      done
-    '';
-  };
-
-  # Keep an agent that an SSH login forwards in, and use this one otherwise.
-  environment.extraInit = ''
-    export SSH_AUTH_SOCK="''${SSH_AUTH_SOCK:-${agentSocket}}"
-  '';
-
-  systemd.services.t3 = {
-    wants = [ "ssh-keys.service" ];
-    after = [ "ssh-keys.service" ];
-    environment.SSH_AUTH_SOCK = agentSocket;
+    allowedServices = [ "t3" ];
+    user = "bwees";
+    tokenFile = "${tokenDir}/token";
   };
 
   # ssh-keygen signs through the agent when the key is given as a public key.
@@ -93,6 +52,4 @@ in
       tag.gpgSign = true;
     };
   };
-
-  environment.systemPackages = [ pkgs.openssh ];
 }

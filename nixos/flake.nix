@@ -16,6 +16,10 @@
       url = "github:brizzbuzz/opnix/v0.12.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agent-secrets = {
+      url = "github:bwees/agent-secrets/b79f8da64dcff785963b1314da1da9185cbf9449";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # The agent instructions, skills and Claude settings come from here.
     # Renovate can only update an input that has a commit in its URL.
     environment = {
