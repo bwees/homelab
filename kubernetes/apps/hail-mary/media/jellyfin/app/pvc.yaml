@@ -21,4 +21,4 @@ spec:
   storageClassName: miroir
   resources:
     requests:
-      storage: 5Gi
+      storage: 15Gi
