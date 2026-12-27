@@ -14,7 +14,7 @@ spec:
           main:
             image:
               repository: ghcr.io/bwees/magpie
-              tag: 'v0.14.0'
+              tag: 'v0.15.0'
             env:
               TZ: America/Chicago
               MAGPIE_BASE_URL: https://magpie.bwees.dev
@@ -52,7 +52,7 @@ spec:
           scratch-dir:
             image: &agentImage
               repository: ghcr.io/bwees/magpie-agent
-              tag: 'v0.14.0'
+              tag: 'v0.15.0'
             command: ['mkdir', '-p', '/scratch-root/$(MAGPIE_AGENT_NAME)']
             env:
               MAGPIE_AGENT_NAME:
