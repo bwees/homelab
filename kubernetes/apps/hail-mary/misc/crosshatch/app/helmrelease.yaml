@@ -14,7 +14,9 @@ spec:
           main:
             image:
               repository: ghcr.io/bwees/crosshatch
-              tag: 'v0.6.0'
+              tag: 'v0.7.0'
+            env:
+              WEB_TRUSTED_PROXIES: 10.42.0.0/16
             securityContext:
               runAsUser: 1000
               runAsGroup: 1000
