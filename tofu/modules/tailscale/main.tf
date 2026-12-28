@@ -35,12 +35,21 @@ resource "tailscale_acl" "acls" {
       },
     ],
 
-    nodeAttrs : [
-      for mullvad_device in data.tailscale_device.mullvad_nodes : {
-        target : [mullvad_device.addresses[0]],
-        attr : ["mullvad"],
-      }
-    ],
+    nodeAttrs : concat(
+      [
+        for mullvad_device in data.tailscale_device.mullvad_nodes : {
+          target : [mullvad_device.addresses[0]],
+          attr : ["mullvad"],
+        }
+      ],
+      [
+        {
+          // t3 shares temporary review pages. A lookup by name fails before the VM exists, and the VM needs a key from this module.
+          target : ["100.66.81.109"],
+          attr : ["funnel"],
+        },
+      ],
+    ),
 
     autoApprovers : {
       "exitNode" : ["tag:nixos", var.admin],
