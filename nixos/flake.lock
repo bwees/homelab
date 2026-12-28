@@ -383,6 +383,27 @@
         "type": "github"
       }
     },
+    "progress-mcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798435631,
+        "narHash": "sha256-v+DXye68uLgiJB/mKzKPgxtB0jWP/lBddESqZDV0zA4=",
+        "owner": "bwees",
+        "repo": "progress-mcp",
+        "rev": "eb50e256573cd4c222a538432c6278a57c289b71",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwees",
+        "repo": "progress-mcp",
+        "rev": "eb50e256573cd4c222a538432c6278a57c289b71",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agent-secrets": "agent-secrets",
@@ -391,7 +412,8 @@
         "environment": "environment",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "opnix": "opnix"
+        "opnix": "opnix",
+        "progress-mcp": "progress-mcp"
       }
     },
     "samber-golang-skills": {

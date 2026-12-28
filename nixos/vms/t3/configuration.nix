@@ -46,6 +46,7 @@ in
     ../../lib/tailscale.nix
     ./agents.nix
     ./kube.nix
+    ./progress-mcp.nix
     ./simlock.nix
     ./ssh-keys.nix
   ];

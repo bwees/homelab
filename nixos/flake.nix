@@ -20,6 +20,10 @@
       url = "github:bwees/agent-secrets/b79f8da64dcff785963b1314da1da9185cbf9449";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    progress-mcp = {
+      url = "github:bwees/progress-mcp/eb50e256573cd4c222a538432c6278a57c289b71";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # The agent instructions, skills and Claude settings come from here.
     # Renovate can only update an input that has a commit in its URL.
     environment = {
