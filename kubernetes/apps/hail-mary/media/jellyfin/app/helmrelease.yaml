@@ -127,3 +127,5 @@ spec:
             subPath: tv
           - path: /media/movies
             subPath: movies
+          - path: /media/recordings
+            subPath: recordings
