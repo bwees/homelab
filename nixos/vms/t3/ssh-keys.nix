@@ -34,6 +34,7 @@ in
     sshKeys = [
       "op://Developer/hvpovu3yb2vmetuhwckjecnmma/private key" # bwees SSH Key
       "op://Developer/d2tnt2lu7nhq37qiyroczoyx2y/private key" # Git Commit Signing
+      "op://Developer/zoknyuux5vk25v7s2qjdgfbkhy/private key" # FUTO SSH Key
     ];
     allowedServices = [ "t3" ];
     user = "bwees";
@@ -50,6 +51,14 @@ in
       user.signingKey = "key::${signingKey}";
       commit.gpgSign = true;
       tag.gpgSign = true;
+      url."https://github.com/".insteadOf = [
+        "git@github.com:"
+        "ssh://git@github.com/"
+      ];
+      url."https://gitlab.futo.org/".insteadOf = [
+        "git@gitlab.futo.org:"
+        "ssh://git@gitlab.futo.org/"
+      ];
     };
   };
 }
