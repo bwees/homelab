@@ -192,17 +192,17 @@
         "vercel-skills": "vercel-skills"
       },
       "locked": {
-        "lastModified": 1798594315,
-        "narHash": "sha256-sBFmq0a+9MT/bLPT4/FC7WIbr9636qEtPbMUc0ZvUyI=",
+        "lastModified": 1798652176,
+        "narHash": "sha256-85Kzzx5vUw6qL9I5vWlzZz+sUl0GPkMlw+mQ5aLEBfI=",
         "owner": "bwees",
         "repo": "environment",
-        "rev": "331cbd847b17672dc3738c4545b0faf7b8e0c5cb",
+        "rev": "efdf37b1c99ecd825eb7f4afd6e3284f3a630818",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "environment",
-        "rev": "331cbd847b17672dc3738c4545b0faf7b8e0c5cb",
+        "rev": "efdf37b1c99ecd825eb7f4afd6e3284f3a630818",
         "type": "github"
       }
     },
@@ -350,17 +350,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1798435631,
-        "narHash": "sha256-v+DXye68uLgiJB/mKzKPgxtB0jWP/lBddESqZDV0zA4=",
+        "lastModified": 1798652174,
+        "narHash": "sha256-7NjCJBXdkPnHwUEsryx57Byml958T4Ej8Dv6EzIZ1nU=",
         "owner": "bwees",
         "repo": "progress-mcp",
-        "rev": "eb50e256573cd4c222a538432c6278a57c289b71",
+        "rev": "586ff14f44440b9fbab626ab972a9a038ef9c829",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "progress-mcp",
-        "rev": "eb50e256573cd4c222a538432c6278a57c289b71",
+        "rev": "586ff14f44440b9fbab626ab972a9a038ef9c829",
         "type": "github"
       }
     },
