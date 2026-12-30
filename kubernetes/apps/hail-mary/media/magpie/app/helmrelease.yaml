@@ -14,7 +14,7 @@ spec:
           main:
             image:
               repository: ghcr.io/bwees/magpie
-              tag: 'v0.17.0'
+              tag: 'v0.17.1'
             env:
               TZ: America/Chicago
               MAGPIE_BASE_URL: https://magpie.bwees.dev
@@ -30,7 +30,7 @@ spec:
                 cpu: 100m
                 memory: 512Mi
               limits:
-                memory: 2Gi
+                memory: 4Gi
             probes:
               liveness: &probes
                 enabled: true
@@ -52,7 +52,7 @@ spec:
           scratch-dir:
             image: &agentImage
               repository: ghcr.io/bwees/magpie-agent
-              tag: 'v0.17.0'
+              tag: 'v0.17.1'
             command: ['mkdir', '-p', '/scratch-root/$(MAGPIE_AGENT_NAME)']
             env:
               MAGPIE_AGENT_NAME:
