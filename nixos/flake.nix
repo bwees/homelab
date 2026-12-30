@@ -23,7 +23,7 @@
     # The agent instructions, skills and Claude settings come from here.
     # Renovate can only update an input that has a commit in its URL.
     environment = {
-      url = "github:bwees/environment/e3726a166be44bff9ec9d302b39b6ee226463f6a";
+      url = "github:bwees/environment/331cbd847b17672dc3738c4545b0faf7b8e0c5cb";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };

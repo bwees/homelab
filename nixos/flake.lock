@@ -192,17 +192,17 @@
         "vercel-skills": "vercel-skills"
       },
       "locked": {
-        "lastModified": 1798556547,
-        "narHash": "sha256-F4VR5ODcNw8rbcqmjL84j+3eULw5WZoLkw6313b+KsI=",
+        "lastModified": 1798594315,
+        "narHash": "sha256-sBFmq0a+9MT/bLPT4/FC7WIbr9636qEtPbMUc0ZvUyI=",
         "owner": "bwees",
         "repo": "environment",
-        "rev": "e3726a166be44bff9ec9d302b39b6ee226463f6a",
+        "rev": "331cbd847b17672dc3738c4545b0faf7b8e0c5cb",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "environment",
-        "rev": "e3726a166be44bff9ec9d302b39b6ee226463f6a",
+        "rev": "331cbd847b17672dc3738c4545b0faf7b8e0c5cb",
         "type": "github"
       }
     },
