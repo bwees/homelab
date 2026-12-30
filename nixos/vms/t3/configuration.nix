@@ -45,6 +45,7 @@ in
   imports = [
     ../../lib/tailscale.nix
     ./agents.nix
+    ./cleanup.nix
     ./kube.nix
     ./progress-mcp.nix
     ./ssh-keys.nix
