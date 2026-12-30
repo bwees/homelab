@@ -12,10 +12,6 @@
       url = "github:nlewo/comin/v0.14.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    opnix = {
-      url = "github:brizzbuzz/opnix/v0.12.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     agent-secrets = {
       url = "github:bwees/agent-secrets/b79f8da64dcff785963b1314da1da9185cbf9449";
       inputs.nixpkgs.follows = "nixpkgs";
