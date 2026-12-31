@@ -1,7 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>home-operations/renovate-presets"],
-  "nix": { "enabled": true },
   "customManagers": [
     {
       "customType": "regex",
@@ -11,14 +10,6 @@
         "https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/(?<currentValue>[^/]+)/"
       ],
       "datasourceTemplate": "github-releases"
-    },
-    {
-      "customType": "regex",
-      "description": "GitHub release assets in Nix files, with a `tag` and `sha256` below a `# renovate:` comment",
-      "managerFilePatterns": ["/\\.nix$/"],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*tag = \"(?<currentValue>[^\"]+)\";\\n\\s*sha256 = \"(?<currentDigest>[0-9a-f]{64})\";"
-      ]
     }
   ],
   "packageRules": [
@@ -60,20 +51,6 @@
       "automerge": true,
       "schedule": ["* 8-11 * * *"],
       "automergeSchedule": ["* 8-11 * * *"]
-    },
-
-    // Agent config from bwees/environment. Update the other flake inputs by hand.
-    {
-      "matchManagers": ["nix"],
-      "matchDepNames": ["!environment"],
-      "enabled": false
-    },
-    {
-      "matchManagers": ["nix"],
-      "matchDepNames": ["environment"],
-      "semanticCommitType": "chore",
-      "semanticCommitScope": "environment",
-      "automerge": true
     },
 
     // Groups

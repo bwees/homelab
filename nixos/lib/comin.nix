@@ -1,6 +1,5 @@
 {
   inputs,
-  lib,
   pkgs,
   ...
 }:
@@ -14,8 +13,8 @@
       # The upstream tests expect comin to refuse a force-pushed main.
       doCheck = false;
     });
-    repositorySubdir = lib.mkDefault "nixos";
-    remotes = lib.mkDefault [
+    repositorySubdir = "nixos";
+    remotes = [
       {
         name = "origin";
         url = "https://github.com/bwees/homelab.git";
