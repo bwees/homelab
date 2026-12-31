@@ -5,4 +5,3 @@ kind: Kustomization
 resources:
   - ./virtualmachine.yaml
   - ./externalsecret.yaml
-  - ./next.yaml

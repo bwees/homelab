@@ -1,27 +1,29 @@
 ---
-# CDI imports the generic NixOS base image one time. The base installs the flake
-# config named in cloud-init, then comin keeps it current.
+# CDI imports the Ubuntu image one time. cloud-init then runs the bootstrap script from
+# bwees/environment, which has the system config and keeps it current.
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: t3-system
+spec:
+  source:
+    registry:
+      url: docker://quay.io/containerdisks/ubuntu:26.04
+  storage:
+    storageClassName: miroir-local
+    accessModes:
+      - ReadWriteOnce
+    volumeMode: Filesystem
+    resources:
+      requests:
+        storage: 128Gi
+---
 apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
   name: t3
 spec:
   runStrategy: Always
-  dataVolumeTemplates:
-    - metadata:
-        name: t3-root
-      spec:
-        source:
-          registry:
-            url: docker://ghcr.io/bwees/nixos-vm-base:latest
-        storage:
-          storageClassName: miroir-local
-          accessModes:
-            - ReadWriteOnce
-          volumeMode: Filesystem
-          resources:
-            requests:
-              storage: 128Gi
   template:
     spec:
       # The other nodes have no /dev/kvm.
@@ -63,11 +65,22 @@ spec:
       volumes:
         - name: root
           dataVolume:
-            name: t3-root
+            name: t3-system
         - name: cloudinit
           cloudInitNoCloud:
             secretRef:
               name: t3-cloud-init
+            networkData: |
+              version: 2
+              ethernets:
+                enp1s0:
+                  dhcp4: true
+                enp2s0:
+                  dhcp4: true
+                  # The lease then follows the fixed MAC, not the disk.
+                  dhcp-identifier: mac
+                  dhcp4-overrides:
+                    route-metric: 200
         - name: op-token
           secret:
             secretName: t3-op
