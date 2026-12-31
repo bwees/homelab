@@ -69,7 +69,7 @@ CNPG does not make backups. Immich writes a `pg_dump` file every night to `backu
 
 - Fenrir keeps per-user disks on the Xenonite SSD. The shared game library stays on the NAS.
 - Local caches, model caches, and the Whisper and Piper data.
-- VM disks from CDI, for example `t3-root`.
+- VM disks from CDI, for example `t3-system`.
 - `gatus-data`, `bind9-data`, `mosquitto-data`, `zulip-demo-*`, and `qbittorrent-tailscale-state`.
 - Movies, TV, and downloads on all NAS shares.
 - The eridani and stepien Synology shares, other than the Immich libraries.
