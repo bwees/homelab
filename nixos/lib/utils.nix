@@ -47,6 +47,7 @@ in
   mkVm = vmSystem [
     comin.nixosModules.comin
     ./comin.nix
+    ./tailscale.nix
   ];
 
   # The base image has no comin: its config is unknown until cloud-init runs.

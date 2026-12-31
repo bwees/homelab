@@ -49,6 +49,8 @@
       };
     in
     {
+      lib = { inherit (utils) mkVm; };
+
       nixosConfigurations = builtins.mapAttrs (_: utils.mkHost) {
         grace = ./bare-metal/hail-mary/grace/configuration.nix;
         rocky = ./bare-metal/hail-mary/rocky/configuration.nix;
