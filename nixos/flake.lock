@@ -50,11 +50,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798303592,
-        "narHash": "sha256-JSYn/8MJy/2Nd0IkioalH/KQhoqdQqGsHeXaBsD3Who=",
+        "lastModified": 1798704187,
+        "narHash": "sha256-ltqzkA8CSFUl8DG+URV8rRhY4k82hztclc49UQAkU40=",
         "owner": "bwees",
         "repo": "agents-flake",
-        "rev": "c2bf869ac66de676a25046ea92224d9110a1510b",
+        "rev": "92c369eefb88a1e95bdfab5f400f406a6151120d",
         "type": "github"
       },
       "original": {
@@ -192,17 +192,17 @@
         "vercel-skills": "vercel-skills"
       },
       "locked": {
-        "lastModified": 1798697795,
-        "narHash": "sha256-Zse/6Z72LZOIFAOZR2elCVofvgywD8S0wASZGeM4DwQ=",
+        "lastModified": 1798704247,
+        "narHash": "sha256-KivGxZDCltiyvUDWdpKsMbylkqLvMKb16m65nCnodF8=",
         "owner": "bwees",
         "repo": "environment",
-        "rev": "5b1b53c097c40639ba777e947c4bdca7b0f5ffb6",
+        "rev": "80e8fb65677c220ec37469e822e15014ba1aa282",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "environment",
-        "rev": "5b1b53c097c40639ba777e947c4bdca7b0f5ffb6",
+        "rev": "80e8fb65677c220ec37469e822e15014ba1aa282",
         "type": "github"
       }
     },
@@ -230,11 +230,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798305118,
-        "narHash": "sha256-LvePHOqauS/vFiXphEkbGtx7ATnD7WZ3A+zkiFm2NW0=",
+        "lastModified": 1798704187,
+        "narHash": "sha256-mMIEfU7VwUq3eWDsoLLpPP0SyhQaid/wJgtwMFQNQEA=",
         "owner": "bwees",
         "repo": "kube-wait",
-        "rev": "ccc97a03809307e376670f37a23ce7430ce8f7db",
+        "rev": "c9cff58f40d6106a72a57303c70826133b89d02a",
         "type": "github"
       },
       "original": {
@@ -350,17 +350,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1798652174,
-        "narHash": "sha256-7NjCJBXdkPnHwUEsryx57Byml958T4Ej8Dv6EzIZ1nU=",
+        "lastModified": 1798704187,
+        "narHash": "sha256-qoKBe7iJb4WYII0iWIDeF8jiTivZoi0NQrRPcSVkQXk=",
         "owner": "bwees",
         "repo": "progress-mcp",
-        "rev": "586ff14f44440b9fbab626ab972a9a038ef9c829",
+        "rev": "052ac96c395fa633651b8a3a158bbdcd533320cb",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
         "repo": "progress-mcp",
-        "rev": "586ff14f44440b9fbab626ab972a9a038ef9c829",
+        "rev": "052ac96c395fa633651b8a3a158bbdcd533320cb",
         "type": "github"
       }
     },
