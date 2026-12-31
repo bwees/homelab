@@ -32,7 +32,6 @@ let
       xz
     ])
     ++ (with pkgs-unstable; [
-      antigravity-cli
       claude-code
       codex
       opencode
