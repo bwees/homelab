@@ -56,9 +56,11 @@ in
 
   environment.systemPackages = [ t3 ] ++ tools;
 
+  users.users.bwees.shell = lib.mkForce pkgs.bashInteractive;
+
   # Only prompts get mise. Scripts and non-interactive SSH commands do not.
-  programs.zsh.interactiveShellInit = ''
-    eval "$(${lib.getExe pkgs.mise} activate zsh)"
+  programs.bash.interactiveShellInit = ''
+    eval "$(${lib.getExe pkgs.mise} activate bash)"
   '';
 
   # mise compiles node, python, ruby and erlang on NixOS unless this is false.
